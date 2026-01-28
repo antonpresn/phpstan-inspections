@@ -55,6 +55,11 @@ final class TernaryOperatorSimplifyRule implements Rule
             return [];
         }
 
+        // Skip short ternary operators ($a ?: $b) - they have no explicit "if" branch
+        if ($node->if === null) {
+            return [];
+        }
+
         // Check if both branches are boolean constants
         $trueVariant = $this->unwrapParentheses($node->if);
         $falseVariant = $this->unwrapParentheses($node->else);
