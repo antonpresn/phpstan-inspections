@@ -10,6 +10,9 @@ use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
+ * Detects assignment by reference to a new object (=& new), which is unnecessary since objects are always passed by reference.
+ *
+ * @trigger dev-assets/triggers/ReferencingObjectsInspectorRuleAssignRef_trigger.php
  * @implements Rule<AssignRef>
  */
 final class ReferencingObjectsInspectorRuleAssignRef implements Rule

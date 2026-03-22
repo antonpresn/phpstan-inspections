@@ -12,6 +12,7 @@ use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
+ * @trigger dev-assets/triggers/SubStrUsedAsStrPosRule_trigger.php
  * @implements Rule<BinaryOp>
  */
 class SubStrUsedAsStrPosRule implements Rule
@@ -81,16 +82,16 @@ class SubStrUsedAsStrPosRule implements Rule
         $originalNode = $node;
         $unwrappedNode = $node;
 
-        if ($unwrappedNode instanceof FuncCall && $unwrappedNode->name instanceof Name && in_array($unwrappedNode->name->toString(), self::CASE_FUNCTIONS, true)) {
+        if ($unwrappedNode instanceof FuncCall && $unwrappedNode->name instanceof Name && in_array($unwrappedNode->name->toString(), self::CASE_FUNCTIONS, true) && !$unwrappedNode->isFirstClassCallable()) {
             $isCase = true;
             $unwrappedNode = $unwrappedNode->getArgs()[0]->value;
         }
 
-        if ($unwrappedNode instanceof FuncCall && $unwrappedNode->name instanceof Name && in_array($unwrappedNode->name->toString(), self::SUBSTRING_FUNCTIONS, true)) {
+        if ($unwrappedNode instanceof FuncCall && $unwrappedNode->name instanceof Name && in_array($unwrappedNode->name->toString(), self::SUBSTRING_FUNCTIONS, true) && !$unwrappedNode->isFirstClassCallable()) {
             $args = $unwrappedNode->getArgs();
             if (count($args) === 3 && $this->isZero($args[1]->value)) {
                 $lengthCall = $args[2]->value;
-                if ($lengthCall instanceof FuncCall && $lengthCall->name instanceof Name && in_array($lengthCall->name->toString(), self::LENGTH_FUNCTIONS, true)) {
+                if ($lengthCall instanceof FuncCall && $lengthCall->name instanceof Name && in_array($lengthCall->name->toString(), self::LENGTH_FUNCTIONS, true) && !$lengthCall->isFirstClassCallable()) {
                     return [
                         'type' => 'substr',
                         'func' => $unwrappedNode->name->toString(),
@@ -123,7 +124,7 @@ class SubStrUsedAsStrPosRule implements Rule
         if ($node instanceof Node\Expr\Variable && is_string($node->name)) {
             return '$' . $node->name;
         }
-        if ($node instanceof FuncCall && $node->name instanceof Name) {
+        if ($node instanceof FuncCall && $node->name instanceof Name && !$node->isFirstClassCallable()) {
             $args = array_map(fn($arg) => $this->nodeToString($arg->value), $node->getArgs());
             return $node->name->toString() . '(' . implode(', ', $args) . ')';
         }

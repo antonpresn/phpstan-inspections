@@ -23,6 +23,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * operations (typically in for/foreach loops), suggesting to extract the call to a local
  * variable for better performance and readability.
  *
+ * @trigger dev-assets/triggers/AmbiguousMethodsCallsInArrayMappingRule_trigger.php
  * @implements Rule<Node\Stmt>
  */
 class AmbiguousMethodsCallsInArrayMappingRule implements Rule

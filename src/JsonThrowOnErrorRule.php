@@ -16,6 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Suggests adding JSON_THROW_ON_ERROR to the flags parameter for better error handling.
  *
+ * @trigger dev-assets/triggers/JsonThrowOnErrorRule_trigger.php
  * @implements Rule<Node\Expr\FuncCall>
  */
 class JsonThrowOnErrorRule implements Rule
@@ -34,6 +35,10 @@ class JsonThrowOnErrorRule implements Rule
         $functionName = strtolower($node->name->toString());
         
         if (!in_array($functionName, ['json_decode', 'json_encode'], true)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

@@ -29,6 +29,7 @@ use PHPStan\Type\UnionType;
  * - Parameters with explicit non-nullable types (e.g., string, int)
  * - Method overrides where the parent method is not private
  *
+ * @trigger dev-assets/triggers/ParameterDefaultValueIsNotNullRule_trigger.php
  * @implements Rule<Node>
  */
 final class ParameterDefaultValueIsNotNullRule implements Rule

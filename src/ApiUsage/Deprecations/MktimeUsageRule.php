@@ -16,6 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Using the 7th parameter (is_dst) is deprecated and removed in PHP 7
  *
  * @implements \PHPStan\Rules\Rule<\PhpParser\Node\Expr\FuncCall>
+ * @trigger dev-assets/triggers/MktimeUsageRule_trigger.php
  */
 final class MktimeUsageRule implements Rule
 {
@@ -37,6 +38,10 @@ final class MktimeUsageRule implements Rule
 
         $functionNameString = (string) $functionName;
         if ($functionNameString !== 'mktime' && $functionNameString !== 'gmmktime') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

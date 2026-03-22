@@ -34,6 +34,7 @@ use PhpParser\PrettyPrinter\Standard; // Import the pretty printer
  * logical operations, conditions) where strpos() would be more memory-efficient since it only
  * returns the position instead of the substring.
  *
+ * @trigger dev-assets/triggers/StrStrUsedAsStrPosRule_trigger.php
  * @implements Rule<Node>
  */
 final class StrStrUsedAsStrPosRule implements Rule
@@ -74,6 +75,10 @@ final class StrStrUsedAsStrPosRule implements Rule
         ];
 
         if (!isset($mapping[$functionName])) {
+            return [];
+        }
+
+        if ($funcCall->isFirstClassCallable()) {
             return [];
         }
 

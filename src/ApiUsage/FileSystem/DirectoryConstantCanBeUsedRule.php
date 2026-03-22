@@ -23,6 +23,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * This is a micro-optimization that improves performance and readability.
  *
+ * @trigger dev-assets/triggers/DirectoryConstantCanBeUsedRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class DirectoryConstantCanBeUsedRule implements Rule
@@ -40,6 +41,10 @@ class DirectoryConstantCanBeUsedRule implements Rule
 
         $functionName = $node->name->toString();
         if ($functionName !== 'dirname') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

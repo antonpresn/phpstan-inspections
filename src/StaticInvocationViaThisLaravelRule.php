@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Uses dynamic reflection to detect Laravel/Eloquent methods instead of hardcoded lists.
  *
+ * @trigger dev-assets/triggers/StaticInvocationViaThisLaravelRule_trigger.php
  * @implements Rule<MethodCall>
  */
 final class StaticInvocationViaThisLaravelRule implements Rule

@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * any goto statement within the same function or method scope. Unused labels
  * indicate dead code that should be removed for cleaner code.
  *
+ * @trigger dev-assets/triggers/UnusedGotoLabelRule_trigger.php
  * @implements Rule<Label>
  */
 final class UnusedGotoLabelRule implements Rule

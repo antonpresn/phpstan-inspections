@@ -16,6 +16,7 @@ use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
+ * @trigger dev-assets/triggers/StaticLambdaBindingRule_trigger.php
  * @implements Rule<Closure>
  */
 final class StaticLambdaBindingRule implements Rule

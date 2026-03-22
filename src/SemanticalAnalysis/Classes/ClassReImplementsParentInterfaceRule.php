@@ -16,6 +16,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Child classes that explicitly implement interfaces already implemented by their parent
  * - Helps maintain clean inheritance hierarchies and avoid unnecessary code duplication
  *
+ * @trigger dev-assets/triggers/ClassReImplementsParentInterfaceRule_trigger_A.php
+ * @trigger dev-assets/triggers/ClassReImplementsParentInterfaceRule_trigger_B.php
  * @implements Rule<Class_>
  */
 class ClassReImplementsParentInterfaceRule implements Rule

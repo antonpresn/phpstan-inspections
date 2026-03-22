@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * These patterns indicate that the switch statement is unnecessarily complex and
  * can be refactored to simpler conditional constructs for better readability.
  *
+ * @trigger dev-assets/triggers/DegradedSwitchRule_trigger.php
  * @implements Rule<Switch_>
  */
 class DegradedSwitchRule implements Rule

@@ -18,6 +18,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule detects both regular aliases (which have direct replacements) and deprecated
  * aliases (which have been removed in certain PHP versions).
  *
+ * @trigger dev-assets/triggers/AliasFunctionsUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class AliasFunctionsUsageRule implements Rule

@@ -19,6 +19,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Files starting with '<?' instead of '<?php'
  * - Suggests replacing '<?' with '<?php' for better compatibility
  *
+ * @trigger dev-assets/triggers/ShortOpenTagUsageRule_trigger_A.php
+ * @trigger dev-assets/triggers/ShortOpenTagUsageRule_trigger_B.php
  * @implements Rule<Stmt>
  */
 class ShortOpenTagUsageRule implements Rule

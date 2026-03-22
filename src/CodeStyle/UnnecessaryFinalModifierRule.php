@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule helps maintain cleaner code by removing unnecessary modifiers that don't provide
  * any additional protection or behavior.
  *
+ * @trigger dev-assets/triggers/UnnecessaryFinalModifierRule_trigger.php
  * @implements Rule<ClassMethod>
  */
 final class UnnecessaryFinalModifierRule implements Rule

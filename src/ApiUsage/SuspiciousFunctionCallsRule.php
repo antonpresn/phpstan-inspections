@@ -16,6 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * where both arguments are the same value, which would always return 0 (equal).
  * This usually indicates a bug where different values should be compared.
  *
+ * @trigger dev-assets/triggers/SuspiciousFunctionCallsRule_trigger.php
  * @implements Rule<Node\Expr\FuncCall>
  */
 class SuspiciousFunctionCallsRule implements Rule
@@ -48,6 +49,10 @@ class SuspiciousFunctionCallsRule implements Rule
         $functionName = strtolower($node->name->toString());
         
         if (!in_array($functionName, self::TARGET_FUNCTIONS, true)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 
@@ -97,7 +102,7 @@ class SuspiciousFunctionCallsRule implements Rule
             return $array . '[' . $dim . ']';
         }
         
-        if ($node instanceof Node\Expr\FuncCall && $node->name instanceof Node\Name) {
+        if ($node instanceof Node\Expr\FuncCall && $node->name instanceof Node\Name && !$node->isFirstClassCallable()) {
             $funcName = $node->name->toString();
             $args     = array_map(fn ($arg) => $this->nodeToString($arg->value), $node->getArgs());
             return $funcName . '(' . implode(',', $args) . ')';

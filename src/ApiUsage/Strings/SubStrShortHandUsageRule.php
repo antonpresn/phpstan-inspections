@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - mb_substr($var, 0) → $var
  * - mb_substr($var, 0, mb_strlen($var)) → $var
  *
+ * @trigger dev-assets/triggers/SubStrShortHandUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class SubStrShortHandUsageRule implements Rule
@@ -38,6 +39,10 @@ final class SubStrShortHandUsageRule implements Rule
 
         $functionName = $this->resolveFunctionName($node);
         if (! in_array($functionName, ['substr', 'mb_substr'], true)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 
@@ -59,7 +64,7 @@ final class SubStrShortHandUsageRule implements Rule
             if ($length instanceof FuncCall) {
                 $lengthFunctionName = $this->resolveFunctionName($length);
                 if (in_array($lengthFunctionName, ['strlen', 'mb_strlen'], true)) {
-                    if (count($length->getArgs()) === 1) {
+                    if (!$length->isFirstClassCallable() && count($length->getArgs()) === 1) {
                         $lengthVar = $length->getArgs()[0]->value;
                         if ($this->areVariablesEquivalent($stringVar, $lengthVar)) {
                             return [

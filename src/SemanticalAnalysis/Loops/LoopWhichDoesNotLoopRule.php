@@ -31,6 +31,7 @@ use PHPStan\Type\Type;
  * For foreach loops, exceptions are made for Generator, Traversable, Iterator,
  * and iterable types as these may yield values without traditional looping.
  *
+ * @trigger dev-assets/triggers/LoopWhichDoesNotLoopRule_trigger.php
  * @implements Rule<Node>
  */
 class LoopWhichDoesNotLoopRule implements Rule

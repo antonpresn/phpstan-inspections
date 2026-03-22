@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * property writes or only allow writes from within the declaring class itself.
  *
  * @implements \PHPStan\Rules\Rule<\PhpParser\Node\Expr\Assign>
+ * @trigger dev-assets/triggers/DisallowWritingIntoStaticPropertiesRule_trigger.php
  */
 final class DisallowWritingIntoStaticPropertiesRule implements Rule
 {

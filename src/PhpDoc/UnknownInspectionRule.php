@@ -15,6 +15,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * rule identifiers. It helps catch typos and outdated ignore comments that may no
  * longer be needed or have incorrect identifiers.
  *
+ * @trigger dev-assets/triggers/UnknownInspectionRule_trigger.php
  * @implements Rule<Stmt>
  */
 final class UnknownInspectionRule implements Rule

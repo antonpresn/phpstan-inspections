@@ -36,6 +36,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Using === and !== operators is more readable and consistent with modern PHP practices.
  *
  * @implements \PHPStan\Rules\Rule<\PhpParser\Node\Expr\FuncCall>
+ * @trigger dev-assets/triggers/IsNullFunctionUsageRule_trigger.php
  */
 final class IsNullFunctionUsageRule implements Rule
 {
@@ -59,6 +60,10 @@ final class IsNullFunctionUsageRule implements Rule
 
         $functionName = $node->name;
         if (!$functionName instanceof Node\Name || $functionName->toLowerString() !== 'is_null') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

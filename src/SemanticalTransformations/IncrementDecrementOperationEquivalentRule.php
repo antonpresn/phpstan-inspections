@@ -26,6 +26,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * The rule avoids false positives for array and string manipulations.
  *
+ * @trigger dev-assets/triggers/IncrementDecrementOperationEquivalentRule_trigger.php
  * @implements Rule<Node>
  */
 final class IncrementDecrementOperationEquivalentRule implements Rule

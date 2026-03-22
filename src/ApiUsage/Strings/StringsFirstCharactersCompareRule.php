@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * that doesn't match the length of the provided string literal. This can indicate
  * a potential bug where the comparison length is incorrect.
  *
+ * @trigger dev-assets/triggers/StringsFirstCharactersCompareRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class StringsFirstCharactersCompareRule implements Rule
@@ -44,6 +45,10 @@ final class StringsFirstCharactersCompareRule implements Rule
 
         $functionName = strtolower($node->name->toString());
         if ($functionName !== 'strncmp' && $functionName !== 'strncasecmp') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

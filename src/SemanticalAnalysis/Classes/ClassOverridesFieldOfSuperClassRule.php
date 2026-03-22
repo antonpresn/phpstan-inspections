@@ -18,6 +18,7 @@ use PHPStan\Reflection\PropertyReflection;
  * provides appropriate warnings based on visibility rules.
  *
  * @implements \PHPStan\Rules\Rule<\PhpParser\Node\Stmt\Property>
+ * @trigger dev-assets/triggers/ClassOverridesFieldOfSuperClassRule_trigger.php
  */
 final class ClassOverridesFieldOfSuperClassRule implements Rule
 {

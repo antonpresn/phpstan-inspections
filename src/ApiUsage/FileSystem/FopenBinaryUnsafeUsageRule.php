@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Incorrect placement of 'b' modifier (should be at the end)
  * - Presence of 't' modifier (should be replaced with 'b')
  *
+ * @trigger dev-assets/triggers/FopenBinaryUnsafeUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class FopenBinaryUnsafeUsageRule implements Rule
@@ -44,6 +45,10 @@ class FopenBinaryUnsafeUsageRule implements Rule
 
         // Check if this is an fopen call
         if (!$node->name instanceof Node\Name || $node->name->toString() !== 'fopen') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

@@ -24,6 +24,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * using patterns like array_values($array) === $array or array_keys($array) === range(0, count($array) - 1).
  * It suggests using the more readable and efficient array_is_list() function introduced in PHP 8.1.
  *
+ * @trigger dev-assets/triggers/ArrayIsListCanBeUsedRule_trigger.php
  * @implements Rule<BinaryOp>
  */
 class ArrayIsListCanBeUsedRule implements Rule
@@ -129,6 +130,10 @@ class ArrayIsListCanBeUsedRule implements Rule
             return false;
         }
 
+        if ($node->isFirstClassCallable()) {
+            return false;
+        }
+
         if (count($node->args) !== 1) {
             return false;
         }
@@ -137,7 +142,7 @@ class ArrayIsListCanBeUsedRule implements Rule
         if (!$arg instanceof \PhpParser\Node\Arg) {
             return false;
         }
-        
+
         $arrayArg = $arg->value;
         return true;
     }
@@ -153,6 +158,10 @@ class ArrayIsListCanBeUsedRule implements Rule
         }
 
         if ($node->name->toString() !== 'array_keys') {
+            return false;
+        }
+
+        if ($node->isFirstClassCallable()) {
             return false;
         }
 
@@ -180,6 +189,10 @@ class ArrayIsListCanBeUsedRule implements Rule
         }
 
         if ($node->name->toString() !== 'range') {
+            return false;
+        }
+
+        if ($node->isFirstClassCallable()) {
             return false;
         }
 
@@ -227,6 +240,10 @@ class ArrayIsListCanBeUsedRule implements Rule
         }
 
         if ($node->left->name->toString() !== 'count') {
+            return false;
+        }
+
+        if ($node->left->isFirstClassCallable()) {
             return false;
         }
 

@@ -23,6 +23,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Loop variables that override function or method parameters
  * - Loop variables that override variables from outer loops
  *
+ * @trigger dev-assets/triggers/SuspiciousLoopRule_trigger.php
  * @implements Rule<FunctionLike>
  */
 class SuspiciousLoopRule implements Rule

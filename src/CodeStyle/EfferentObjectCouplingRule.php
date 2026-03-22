@@ -32,6 +32,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Breaking down large classes into smaller, focused components
  * - Applying the Single Responsibility Principle
  *
+ * @trigger dev-assets/triggers/EfferentObjectCouplingRule_trigger_A.php
+ * @trigger dev-assets/triggers/EfferentObjectCouplingRule_trigger_B.php
  * @implements Rule<Class_>
  */
 class EfferentObjectCouplingRule implements Rule

@@ -23,6 +23,7 @@ use PHPStan\Type\UnionType;
  *
  * The empty() function considers too many values as "empty" which can lead to bugs.
  *
+ * @trigger dev-assets/triggers/IsEmptyFunctionUsageRule_trigger.php
  * @implements Rule<Empty_>
  */
 class IsEmptyFunctionUsageRule implements Rule
@@ -230,7 +231,7 @@ class IsEmptyFunctionUsageRule implements Rule
         if ($node instanceof Node\Expr\MethodCall) {
             return $this->containsFieldReference($node->var);
         }
-        if ($node instanceof Node\Expr\FuncCall && $node->name instanceof Node\Name) {
+        if ($node instanceof Node\Expr\FuncCall && $node->name instanceof Node\Name && !$node->isFirstClassCallable()) {
             foreach ($node->args as $arg) {
                 if ($arg instanceof Node\Arg && $this->containsFieldReference($arg->value)) {
                     return true;

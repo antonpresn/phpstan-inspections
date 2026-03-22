@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * ensuring that the interval strings follow the proper ISO 8601 duration format or
  * datetime-like format to prevent runtime errors.
  *
+ * @trigger dev-assets/triggers/DateIntervalSpecificationRule_trigger.php
  * @implements Rule<New_>
  */
 final class DateIntervalSpecificationRule implements Rule
@@ -42,6 +43,10 @@ final class DateIntervalSpecificationRule implements Rule
 
         $className = $node->class->toString();
         if ($className !== 'DateInterval') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

@@ -14,6 +14,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * This rule identifies try blocks containing more than 3 statements,
  * suggesting they should be extracted into separate methods or functions.
  *
+ * @trigger dev-assets/triggers/BadExceptionsProcessingTryRule_trigger.php
  * @implements Rule<TryCatch>
  */
 class BadExceptionsProcessingTryRule implements Rule

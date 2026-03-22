@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Suggests either logging the exception or using chained exceptions.
  *
+ * @trigger dev-assets/triggers/BadExceptionsProcessingCatchRule_trigger.php
  * @implements Rule<Catch_>
  */
 final class BadExceptionsProcessingCatchRule implements Rule

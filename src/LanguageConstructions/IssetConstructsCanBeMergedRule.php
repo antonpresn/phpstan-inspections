@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Multiple 'isset(...)' calls connected with '&&' that can be merged into a single 'isset(..., ...)'
  * - Multiple '!isset(...)' calls connected with '||' that can be merged into a single '!isset(..., ...)'
  *
+ * @trigger dev-assets/triggers/IssetConstructsCanBeMergedRule_trigger.php
  * @implements Rule<BinaryOp>
  */
 class IssetConstructsCanBeMergedRule implements Rule

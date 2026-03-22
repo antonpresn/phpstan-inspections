@@ -16,6 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Meldet Closures, die kein $this nutzen und statisch sein können.
  * Projektvorgabe: statische Closures bevorzugen.
  *
+ * @trigger dev-assets/triggers/StaticClosureCanBeUsedRule_trigger.php
  * @implements Rule<Closure>
  */
 final class StaticClosureCanBeUsedRule implements Rule

@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * It provides version information and suggests alternatives where available.
  *
  * @implements \PHPStan\Rules\Rule<\PhpParser\Node\Expr\FuncCall>
+ * @trigger dev-assets/triggers/DeprecatedIniOptionsRule_trigger.php
  */
 final class DeprecatedIniOptionsRule implements Rule
 {
@@ -103,6 +104,10 @@ final class DeprecatedIniOptionsRule implements Rule
 
         $functionName = $this->getFunctionName($node, $scope);
         if ($functionName === null || !\in_array($functionName, self::TARGET_FUNCTIONS, true)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

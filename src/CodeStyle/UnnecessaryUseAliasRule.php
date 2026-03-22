@@ -22,6 +22,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * The rule only applies to class imports, not function or constant imports.
  *
+ * @trigger dev-assets/triggers/UnnecessaryUseAliasRule_trigger_A.php
+ * @trigger dev-assets/triggers/UnnecessaryUseAliasRule_trigger_B.php
  * @implements Rule<Use_>
  */
 final class UnnecessaryUseAliasRule implements Rule

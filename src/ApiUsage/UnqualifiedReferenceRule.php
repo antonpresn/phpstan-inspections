@@ -23,6 +23,7 @@ use PHPStan\Reflection\ReflectionProvider;
  * from fully qualified names (\function_name). Using fully qualified names enables opcode
  * optimizations and can improve performance. See benchmarks at Roave/FunctionFQNReplacer.
  *
+ * @trigger dev-assets/triggers/UnqualifiedReferenceRule_trigger.php
  * @implements Rule<Node>
  */
 final class UnqualifiedReferenceRule implements Rule
@@ -85,6 +86,10 @@ final class UnqualifiedReferenceRule implements Rule
         $errors = [];
 
         if (!($node->name instanceof Name)) {
+            return $errors;
+        }
+
+        if ($node->isFirstClassCallable()) {
             return $errors;
         }
 

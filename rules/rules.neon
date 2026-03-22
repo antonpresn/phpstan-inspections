@@ -482,6 +482,18 @@ services:
         tags:
             - phpstan.rules.rule
     -
+        class: macropage\PHPStan\Inspections\ReferencingObjectsInspectorRuleAssignRef
+        tags:
+            - phpstan.rules.rule
+    -
+        class: macropage\PHPStan\Inspections\ReferencingObjectsInspectorRuleFunction
+        tags:
+            - phpstan.rules.rule
+    -
+        class: macropage\PHPStan\Inspections\ReferencingObjectsInspectorRuleMethod
+        tags:
+            - phpstan.rules.rule
+    -
         class: macropage\PHPStan\Inspections\LanguageConstructions\ReturnTypeCanBeDeclaredRule
         tags:
             - phpstan.rules.rule

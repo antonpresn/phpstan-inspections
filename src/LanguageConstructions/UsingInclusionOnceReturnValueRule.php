@@ -18,6 +18,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * return true, which can lead to unexpected behavior. Suggests using include/require
  * or refactoring to use functions/methods instead.
  *
+ * @trigger dev-assets/triggers/UsingInclusionOnceReturnValueRule_trigger.php
  * @implements Rule<Node>
  */
 final class UsingInclusionOnceReturnValueRule implements Rule

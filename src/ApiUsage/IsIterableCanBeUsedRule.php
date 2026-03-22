@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * interface using separate conditions, and suggests using the more concise is_iterable()
  * function which was introduced in PHP 7.1 for this exact purpose.
  *
+ * @trigger dev-assets/triggers/IsIterableCanBeUsedRule_trigger.php
  * @implements Rule<BooleanOr>
  */
 class IsIterableCanBeUsedRule implements Rule
@@ -48,10 +49,11 @@ class IsIterableCanBeUsedRule implements Rule
 
         foreach ($fragments as $fragment) {
             // Look for is_array() call
-            if ($fragment instanceof FuncCall && 
-                $fragment->name instanceof Name && 
-                $fragment->name->toString() === 'is_array') {
-                
+            if ($fragment instanceof FuncCall &&
+                $fragment->name instanceof Name &&
+                $fragment->name->toString() === 'is_array' &&
+                !$fragment->isFirstClassCallable()) {
+
                 $args = $fragment->getArgs();
                 if (count($args) === 1) {
                     $isArrayCall = $fragment;

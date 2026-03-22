@@ -24,6 +24,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * The rule analyzes foreach statements to ensure proper handling of reference variables
  * and prevent potential side-effects from leftover references.
+ * @trigger dev-assets/triggers/AlterInForeachInspectorRule_trigger.php
  */
 final class AlterInForeachInspectorRule implements Rule
 {

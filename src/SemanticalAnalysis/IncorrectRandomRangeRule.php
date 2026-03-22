@@ -22,6 +22,7 @@ use PHPStan\Type\UnionType;
  * - random_int(100, 50) - minimum > maximum
  * - rand(20, 10) - minimum > maximum
  *
+ * @trigger dev-assets/triggers/IncorrectRandomRangeRule_trigger.php
  * @implements Rule<Node\Expr\FuncCall>
  */
 class IncorrectRandomRangeRule implements Rule
@@ -41,6 +42,10 @@ class IncorrectRandomRangeRule implements Rule
 
         $functionName = $node->name->toString();
         if (!in_array($functionName, self::TARGET_FUNCTIONS, true)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

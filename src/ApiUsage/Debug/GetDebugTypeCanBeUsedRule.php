@@ -23,6 +23,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * This improves maintainability by using a more appropriate function.
  *
+ * @trigger dev-assets/triggers/GetDebugTypeCanBeUsedRule_trigger.php
  * @implements Rule<Ternary>
  */
 final class GetDebugTypeCanBeUsedRule implements Rule
@@ -50,6 +51,9 @@ final class GetDebugTypeCanBeUsedRule implements Rule
                 $falseExpr = $node->else;
 
                 if ($trueExpr !== null && $falseExpr !== null) {
+                    if ($condition->isFirstClassCallable()) {
+                        return [];
+                    }
                     // Check if true branch is get_class($var) and false branch is gettype($var)
                     if ($this->isGetClassCall($trueExpr, $condition->getArgs()[0]->value)) {
                         if ($this->isGettypeCall($falseExpr, $condition->getArgs()[0]->value)) {
@@ -76,6 +80,7 @@ final class GetDebugTypeCanBeUsedRule implements Rule
     {
         return $funcCall->name instanceof Name
             && $funcCall->name->toString() === 'is_object'
+            && !$funcCall->isFirstClassCallable()
             && count($funcCall->getArgs()) === 1;
     }
 
@@ -85,7 +90,7 @@ final class GetDebugTypeCanBeUsedRule implements Rule
 
         if ($node instanceof FuncCall) {
             if ($node->name instanceof Name && $node->name->toString() === 'get_class') {
-                if (count($node->getArgs()) === 1) {
+                if (!$node->isFirstClassCallable() && count($node->getArgs()) === 1) {
                     $result = $this->areNodesEquivalent($node->getArgs()[0]->value, $expectedArgument);
                 }
             }
@@ -100,7 +105,7 @@ final class GetDebugTypeCanBeUsedRule implements Rule
 
         if ($node instanceof FuncCall) {
             if ($node->name instanceof Name && $node->name->toString() === 'gettype') {
-                if (count($node->getArgs()) === 1) {
+                if (!$node->isFirstClassCallable() && count($node->getArgs()) === 1) {
                     $result = $this->areNodesEquivalent($node->getArgs()[0]->value, $expectedArgument);
                 }
             }

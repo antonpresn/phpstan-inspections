@@ -26,6 +26,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - call_user_func(['Class', 'method'], ...) → Class::method(...)
  * - Similar patterns for forward_static_call and forward_static_call_array
  *
+ * @trigger dev-assets/triggers/VariableFunctionsUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class VariableFunctionsUsageRule implements Rule
@@ -59,6 +60,10 @@ final class VariableFunctionsUsageRule implements Rule
 
         $functionName = $node->name;
         if (!$functionName instanceof Node\Name) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 
@@ -109,6 +114,9 @@ final class VariableFunctionsUsageRule implements Rule
 
         // Build replacement
         $firstArgText = $this->getArgText($args[0]->value);
+        if ($firstArgText === null) {
+            return [];
+        }
         $elementsText = implode(', ', $arrayElements);
         $replacement = sprintf(
             '%s(%s, %s)',
@@ -187,6 +195,9 @@ final class VariableFunctionsUsageRule implements Rule
         $separator = $useScopeResolution ? '::' : '->';
 
         $argsText = $this->getArgsText($remainingArgs);
+        if ($argsText === null) {
+            return [];
+        }
         $replacement = sprintf(
             '%s%s%s(%s)',
             $className,
@@ -229,6 +240,9 @@ final class VariableFunctionsUsageRule implements Rule
         }
 
         $argsText = $this->getArgsText($remainingArgs);
+        if ($argsText === null) {
+            return [];
+        }
         $replacement = sprintf(
             '$%s(%s)',
             $variableName,
@@ -267,6 +281,9 @@ final class VariableFunctionsUsageRule implements Rule
         }
 
         $argsText = $this->getArgsText($remainingArgs);
+        if ($argsText === null) {
+            return [];
+        }
         $replacement = sprintf(
             '%s(%s)',
             $callableName,
@@ -296,6 +313,10 @@ final class VariableFunctionsUsageRule implements Rule
             }
 
             $elementText = $this->getArgText($item->value);
+            if ($elementText === null) {
+                // Cannot represent this element as text, bail out
+                return [];
+            }
             $elements[] = $elementText;
         }
         return $elements;
@@ -303,54 +324,82 @@ final class VariableFunctionsUsageRule implements Rule
 
     /**
      * @param array<int, Node\Arg> $args
-     * @return string
+     * @return string|null
      */
-    private function getArgsText(array $args): string
+    private function getArgsText(array $args): ?string
     {
         $argTexts = [];
         foreach ($args as $arg) {
-            $argTexts[] = $this->getArgText($arg->value);
+            $text = $this->getArgText($arg->value);
+            if ($text === null) {
+                return null;
+            }
+            $argTexts[] = $text;
         }
         return implode(', ', $argTexts);
     }
 
     /**
      * @param Node $node
-     * @return string
+     * @return string|null
      */
-    private function getArgText(Node $node): string
+    private function getArgText(Node $node): ?string
     {
+        $text = $this->nodeToText($node);
+        if ($text === null) {
+            return null;
+        }
+
         // Handle references (&$var)
         $parent = $node->getAttribute('parent');
         if ($parent instanceof Node\Arg && $parent->byRef) {
-            return '&' . $this->nodeToText($node);
+            return '&' . $text;
         }
 
         // Handle variadic (...$args)
         if ($parent instanceof Node\Arg && $parent->unpack) {
-            return '...' . $this->nodeToText($node);
+            return '...' . $text;
         }
 
-        return $this->nodeToText($node);
+        return $text;
     }
 
     /**
      * @param Node $node
-     * @return string
+     * @return string|null
      */
-    private function nodeToText(Node $node): string
+    private function nodeToText(Node $node): ?string
     {
         // Simple text representation - in a real implementation you might want more sophisticated formatting
-        if ($node instanceof Variable && $node->name instanceof Node\Identifier) {
-            return '$' . $node->name->toString();
+        if ($node instanceof Variable) {
+            if (is_string($node->name)) {
+                return '$' . $node->name;
+            }
+            // Variable variables ($$foo) - cannot represent safely
+            return null;
         }
 
         if ($node instanceof String_) {
             return "'" . addslashes($node->value) . "'";
         }
 
-        // For other nodes, return a basic representation
-        // This is a simplified version - you might want to use a proper code printer
-        return $node->getAttribute('originalContent', (string) $node);
+        if ($node instanceof Node\Scalar\Int_ || $node instanceof Node\Scalar\Float_) {
+            return (string) $node->value;
+        }
+
+        if ($node instanceof Node\Expr\ConstFetch) {
+            return $node->name->toString();
+        }
+
+        if ($node instanceof Node\Expr\ClassConstFetch && $node->class instanceof Node\Name) {
+            $constName = $node->name;
+            if ($constName instanceof Node\Identifier) {
+                return $node->class->toString() . '::' . $constName->toString();
+            }
+        }
+
+        // For complex expressions (Array_, FuncCall, etc.) that don't support __toString()
+        // return null to signal the caller that we can't represent this node as text
+        return null;
     }
 }

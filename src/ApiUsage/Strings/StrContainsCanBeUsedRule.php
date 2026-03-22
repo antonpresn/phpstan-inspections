@@ -20,6 +20,7 @@ use PhpParser\PrettyPrinter\Standard;
  * with false (=== false or !== false) and suggests using str_contains() instead,
  * which is more readable and semantically clearer for substring detection.
  *
+ * @trigger dev-assets/triggers/StrContainsCanBeUsedRule_trigger.php
  * @implements Rule<Node>
  */
 final class StrContainsCanBeUsedRule implements Rule
@@ -56,6 +57,10 @@ final class StrContainsCanBeUsedRule implements Rule
 
         $functionName = $this->getFunctionName($funcCall, $scope);
         if ($functionName === null || !in_array($functionName, ['strpos', 'mb_strpos'], true)) {
+            return [];
+        }
+
+        if ($funcCall->isFirstClassCallable()) {
             return [];
         }
 

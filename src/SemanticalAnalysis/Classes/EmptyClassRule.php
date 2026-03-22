@@ -24,6 +24,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Classes inheriting from Exception (common pattern)
  * - Interfaces, deprecated classes, and anonymous classes
  *
+ * @trigger dev-assets/triggers/EmptyClassRule_trigger.php
  * @implements Rule<Class_>
  */
 class EmptyClassRule implements Rule

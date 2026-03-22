@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Suggests using more specific exception types and providing meaningful error messages.
  *
+ * @trigger dev-assets/triggers/ThrowRawExceptionRule_trigger.php
  * @implements Rule<Throw_>
  */
 final class ThrowRawExceptionRule implements Rule

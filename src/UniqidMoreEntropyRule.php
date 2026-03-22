@@ -15,6 +15,7 @@ use PHPStan\Type\Constant\ConstantBooleanType;
  * or have it explicitly set to false. The more_entropy parameter adds additional entropy
  * to make the generated ID more unique and harder to predict.
  *
+ * @trigger dev-assets/triggers/UniqidMoreEntropyRule_trigger.php
  * @implements Rule<Node\Expr\FuncCall>
  */
 class UniqidMoreEntropyRule implements Rule
@@ -27,6 +28,10 @@ class UniqidMoreEntropyRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$node->name instanceof Node\Name || strtolower($node->name->toString()) !== 'uniqid') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * PHP Fatal errors. Empty list assignments are not supported in PHP 7.0+.
  * See PHP migration guide for variable handling changes.
  *
+ * @trigger dev-assets/triggers/UnsupportedEmptyListAssignmentsRule_trigger.php
  * @implements Rule<Foreach_>
  */
 final class UnsupportedEmptyListAssignmentsRule implements Rule

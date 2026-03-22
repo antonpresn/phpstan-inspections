@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * It helps prevent vulnerable components from being installed by enforcing
  * the use of security advisories as a firewall for Composer packages.
  *
+ * @trigger dev-assets/triggers/SecurityAdvisoriesRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class SecurityAdvisoriesRule implements Rule

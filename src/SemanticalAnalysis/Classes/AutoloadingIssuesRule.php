@@ -22,6 +22,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule ensures that autoloading works correctly by maintaining consistency
  * between class names and their containing file names.
  *
+ * @trigger dev-assets/triggers/AutoloadingIssuesRule_trigger.php
  * @implements Rule<Class_>
  */
 final class AutoloadingIssuesRule implements Rule

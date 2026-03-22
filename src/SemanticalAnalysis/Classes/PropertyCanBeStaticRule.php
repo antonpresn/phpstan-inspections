@@ -24,6 +24,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Such properties should be made static to avoid unnecessary object instantiation overhead.
  * If PHP 5.6+ is available, constants may also be considered as an alternative.
  *
+ * @trigger dev-assets/triggers/PropertyCanBeStaticRule_trigger.php
  * @implements Rule<Property>
  */
 class PropertyCanBeStaticRule implements Rule

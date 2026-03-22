@@ -37,6 +37,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Such patterns often indicate that the array should be initialized before the loop
  * to avoid undefined variable notices or unexpected behavior.
  *
+ * @trigger dev-assets/triggers/MissingArrayInitializationRule_trigger_A.php
+ * @trigger dev-assets/triggers/MissingArrayInitializationRule_trigger_B.php
  * @implements Rule<Node>
  */
 final class MissingArrayInitializationRule implements Rule

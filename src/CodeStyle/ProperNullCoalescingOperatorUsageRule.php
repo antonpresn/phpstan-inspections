@@ -39,6 +39,7 @@ use PhpParser\NodeVisitorAbstract;
  * The rule helps reduce cognitive load by suggesting cleaner alternatives and
  * ensures type safety by detecting non-complementary operand types.
  *
+ * @trigger dev-assets/triggers/ProperNullCoalescingOperatorUsageRule_trigger.php
  * @implements Rule<Coalesce>
  */
 class ProperNullCoalescingOperatorUsageRule implements Rule

@@ -26,6 +26,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - in_array('ClassName', class_implements($obj)) → $obj instanceof ClassName
  * - in_array('ClassName', class_parents($obj)) → $obj instanceof ClassName
  *
+ * @trigger dev-assets/triggers/InstanceofCanBeUsedRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class InstanceofCanBeUsedRule implements Rule
@@ -38,6 +39,10 @@ final class InstanceofCanBeUsedRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$node instanceof FuncCall || !$node->name instanceof Name) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 
@@ -165,6 +170,10 @@ final class InstanceofCanBeUsedRule implements Rule
 
         $innerFunctionName = (string) $haystack->name;
         if (!in_array($innerFunctionName, ['class_implements', 'class_parents'], true)) {
+            return [];
+        }
+
+        if ($haystack->isFirstClassCallable()) {
             return [];
         }
 

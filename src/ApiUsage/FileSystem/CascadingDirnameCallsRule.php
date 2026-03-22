@@ -14,6 +14,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Meldet verschachtelte dirname(dirname($path)) Aufrufe –
  * Empfehlung: dirname($path, 2).
  *
+ * @trigger dev-assets/triggers/CascadingDirnameCallsRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class CascadingDirnameCallsRule implements Rule
@@ -30,6 +31,10 @@ final class CascadingDirnameCallsRule implements Rule
             return [];
         }
 
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
+
         // Nur 1-Argument-Variante prüfen (cascading pattern)
         $args = $node->getArgs();
         if (count($args) !== 1) {
@@ -38,6 +43,9 @@ final class CascadingDirnameCallsRule implements Rule
 
         $inner = $args[0]->value;
         if ($inner instanceof FuncCall && $inner->name instanceof Node\Name && $inner->name->toString() === 'dirname') {
+            if ($inner->isFirstClassCallable()) {
+                return [];
+            }
             // innere dirname ebenfalls nur mit 1 Argument?
             if (count($inner->getArgs()) === 1) {
                 return [

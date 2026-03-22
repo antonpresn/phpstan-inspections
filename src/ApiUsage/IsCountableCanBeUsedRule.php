@@ -12,6 +12,7 @@ use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
+ * @trigger dev-assets/triggers/IsCountableCanBeUsedRule_trigger.php
  * @implements Rule<BooleanOr>
  */
 final class IsCountableCanBeUsedRule implements Rule
@@ -68,6 +69,7 @@ final class IsCountableCanBeUsedRule implements Rule
         return $node instanceof FuncCall &&
                $node->name instanceof Name &&
                (string) $node->name === 'is_array' &&
+               !$node->isFirstClassCallable() &&
                count($node->getArgs()) === 1;
     }
 

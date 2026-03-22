@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - !!$var → (bool) $var
  * - !!!$var → ! $var
  *
+ * @trigger dev-assets/triggers/NestedNotOperatorsRule_trigger.php
  * @implements Rule<BooleanNot>
  */
 final class NestedNotOperatorsRule implements Rule

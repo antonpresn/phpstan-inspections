@@ -27,6 +27,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule handles chaining for operators that are safe to chain (+, ., *) and avoids
  * false positives for string array element manipulation.
  *
+ * @trigger dev-assets/triggers/OpAssignShortSyntaxRule_trigger.php
  * @implements Rule<Assign>
  */
 final class OpAssignShortSyntaxRule implements Rule

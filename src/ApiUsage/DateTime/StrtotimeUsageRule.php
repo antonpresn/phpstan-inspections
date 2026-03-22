@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * 2. strtotime(..., time()) can be simplified by removing the redundant time() call
  *
  * @implements \PHPStan\Rules\Rule<\PhpParser\Node\Expr\FuncCall>
+ * @trigger dev-assets/triggers/StrtotimeUsageRule_trigger.php
  */
 final class StrtotimeUsageRule implements Rule
 {
@@ -37,6 +38,10 @@ final class StrtotimeUsageRule implements Rule
         }
 
         if ((string) $functionName !== 'strtotime') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

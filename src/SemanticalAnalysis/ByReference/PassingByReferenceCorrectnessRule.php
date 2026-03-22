@@ -25,6 +25,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * These patterns can cause PHP notices about "only variable references should be returned/passed by reference".
  *
+ * @trigger dev-assets/triggers/PassingByReferenceCorrectnessRule_trigger.php
  * @implements Rule<Node>
  */
 class PassingByReferenceCorrectnessRule implements Rule
@@ -59,6 +60,10 @@ class PassingByReferenceCorrectnessRule implements Rule
             return [];
         }
         
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
+
         $parameters = $parametersAcceptor->getParameters();
         $arguments = $node instanceof FuncCall ? $node->getArgs() : $node->getArgs();
 

@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule detects:
  * - date_time_set($object, $hour, $minute, $second, $microseconds) - should be avoided in PHP < 7.1
  *
+ * @trigger dev-assets/triggers/DateTimeSetFunctionUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class DateTimeSetFunctionUsageRule implements Rule
@@ -34,6 +35,10 @@ class DateTimeSetFunctionUsageRule implements Rule
 
         // Check if function name is date_time_set
         if (!$node->name instanceof Node\Name || $node->name->toString() !== 'date_time_set') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

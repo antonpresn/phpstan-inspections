@@ -23,6 +23,7 @@ use PhpParser\NodeFinder;
  * proper error checking is in place for cryptographic operations.
  *
  * @implements \PHPStan\Rules\Rule<FuncCall>
+ * @trigger dev-assets/triggers/CryptographicallySecureRandomnessRule_trigger.php
  */
 final class CryptographicallySecureRandomnessRule implements Rule
 {
@@ -54,6 +55,10 @@ final class CryptographicallySecureRandomnessRule implements Rule
         $isMcrypt = $functionName === 'mcrypt_create_iv';
 
         if (!$isOpenssl && !$isMcrypt) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

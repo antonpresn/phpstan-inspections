@@ -26,6 +26,7 @@ use PhpParser\ParserFactory;
  * - A class property has the same name as a trait property with the same default value
  * - A parent class property (non-private) conflicts with a trait property
  *
+ * @trigger dev-assets/triggers/TraitsPropertiesConflictsRule_trigger.php
  * @implements Rule<Class_>
  */
 final class TraitsPropertiesConflictsRule implements Rule

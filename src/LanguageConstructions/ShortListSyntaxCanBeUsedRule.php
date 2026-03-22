@@ -25,6 +25,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * It suggests replacing list($a, $b) = $array with [$a, $b] = $array
  * and foreach ($array as list($a, $b)) with foreach ($array as [$a, $b])
  *
+ * @trigger dev-assets/triggers/ShortListSyntaxCanBeUsedRule_trigger.php
  * @implements Rule<Node>
  */
 class ShortListSyntaxCanBeUsedRule implements Rule

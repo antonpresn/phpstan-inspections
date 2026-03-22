@@ -22,6 +22,8 @@ use PHPStan\Type\MixedType;
  * - When a field with the same name exists but its type cannot be resolved
  * - When a field with the same name exists and its type is callable
  *
+ * @trigger dev-assets/triggers/ClassMethodNameMatchesFieldNameRule_trigger_A.php
+ * @trigger dev-assets/triggers/ClassMethodNameMatchesFieldNameRule_trigger_B.php
  * @implements Rule<ClassMethod>
  */
 final class ClassMethodNameMatchesFieldNameRule implements Rule

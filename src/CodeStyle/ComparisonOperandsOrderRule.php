@@ -29,6 +29,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule helps maintain code consistency and can prevent accidental assignments
  * in conditions when using the == operator instead of ===.
  *
+ * @trigger dev-assets/triggers/ComparisonOperandsOrderRule_trigger.php
  * @implements Rule<Node>
  */
 final class ComparisonOperandsOrderRule implements Rule

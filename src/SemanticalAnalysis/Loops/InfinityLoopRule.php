@@ -23,6 +23,9 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * This can cause stack overflow errors and infinite loops at runtime.
  *
+ * @trigger dev-assets/triggers/InfinityLoopRule_trigger.php
+ * @trigger dev-assets/triggers/InfinityLoopRule_trigger_A.php
+ * @trigger dev-assets/triggers/InfinityLoopRule_trigger_B.php
  * @implements Rule<ClassMethod>
  */
 class InfinityLoopRule implements Rule

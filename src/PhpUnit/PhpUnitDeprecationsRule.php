@@ -22,6 +22,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - assertEquals/assertNotEquals with $ignoreCase argument (use assertEqualsIgnoringCase/assertNotEqualsIgnoringCase)
  * - assertFileNotExists/assertDirectoryNotExists (use assertFileDoesNotExist/assertDirectoryDoesNotExist)
  *
+ * @trigger dev-assets/triggers/PhpUnitDeprecationsRule_trigger.php
  * @implements Rule<MethodCall>
  */
 final class PhpUnitDeprecationsRule implements Rule
@@ -34,6 +35,10 @@ final class PhpUnitDeprecationsRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$node instanceof MethodCall) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

@@ -24,6 +24,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - The number of provided arguments matches the expected parameters in the format string
  * - Position specifiers in format strings are handled correctly
  *
+ * @trigger dev-assets/triggers/PrintfScanfArgumentsRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class PrintfScanfArgumentsRule implements Rule
@@ -54,6 +55,10 @@ class PrintfScanfArgumentsRule implements Rule
 
         $functionName = $node->name->toString();
         if (!isset(self::FUNCTIONS[$functionName])) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

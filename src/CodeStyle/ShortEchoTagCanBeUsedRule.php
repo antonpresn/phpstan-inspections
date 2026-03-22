@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Only flags echo/print statements that are surrounded by PHP opening and closing tags,
  * indicating a template context where short echo syntax would be appropriate.
  *
+ * @trigger dev-assets/triggers/ShortEchoTagCanBeUsedRule_trigger.php
  * @implements Rule<Node>
  */
 final class ShortEchoTagCanBeUsedRule implements Rule

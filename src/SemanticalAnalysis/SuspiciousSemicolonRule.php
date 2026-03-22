@@ -32,6 +32,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Semicolons used as the body of else statements
  * - Semicolons used as the body of loop constructs (for, foreach, while, do-while)
  *
+ * @trigger dev-assets/triggers/SuspiciousSemicolonRule_trigger.php
  * @implements Rule<Stmt>
  */
 class SuspiciousSemicolonRule implements Rule

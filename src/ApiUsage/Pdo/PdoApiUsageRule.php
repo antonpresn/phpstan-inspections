@@ -16,6 +16,7 @@ use PHPStan\Type\ObjectType;
  * which can be replaced with the more efficient PDO::query() method. It helps optimize
  * database operations by suggesting better PDO API usage patterns.
  *
+ * @trigger dev-assets/triggers/PdoApiUsageRule_trigger.php
  * @implements Rule<MethodCall>
  */
 class PdoApiUsageRule implements Rule
@@ -28,6 +29,10 @@ class PdoApiUsageRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$node instanceof MethodCall) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

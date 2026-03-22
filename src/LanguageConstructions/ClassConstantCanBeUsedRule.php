@@ -28,6 +28,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Skips strings that are all lowercase (unless they contain backslashes)
  * - Supports concatenation with __NAMESPACE__ for relative class references
  *
+ * @trigger dev-assets/triggers/ClassConstantCanBeUsedRule_trigger.php
  * @implements Rule<String_>
  */
 class ClassConstantCanBeUsedRule implements Rule

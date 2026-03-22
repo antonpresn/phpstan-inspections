@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * For duplicate keys with different values, it suggests removing the outdated one.
  * For duplicate keys with identical values, it suggests safely removing the duplicate pair.
  *
+ * @trigger dev-assets/triggers/DuplicateArrayKeysRule_trigger.php
  * @implements Rule<Array_>
  */
 class DuplicateArrayKeysRule implements Rule

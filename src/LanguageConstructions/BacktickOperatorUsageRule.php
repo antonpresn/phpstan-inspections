@@ -15,6 +15,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * shell_exec("command") for better security analysis compatibility. The backtick operator is
  * rarely used and can be problematic for static analysis tools.
  *
+ * @trigger dev-assets/triggers/BacktickOperatorUsageRule_trigger_A.php
+ * @trigger dev-assets/triggers/BacktickOperatorUsageRule_trigger_B.php
  * @implements Rule<ShellExec>
  */
 final class BacktickOperatorUsageRule implements Rule

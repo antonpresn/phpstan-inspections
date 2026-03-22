@@ -26,6 +26,7 @@ use PHPStan\Rules\IdentifierRuleError;
  * Such variables could be defined directly inside the closure to reduce
  * unnecessary scope pollution.
  *
+ * @trigger dev-assets/triggers/VariableOnlyUsedInClosureRule_trigger.php
  * @implements Rule<Node>
  */
 class VariableOnlyUsedInClosureRule implements Rule

@@ -14,6 +14,8 @@ use PHPStan\Rules\RuleErrorBuilder;
 use PHPStan\Type\VerbosityLevel;
 
 /**
+ * @trigger dev-assets/triggers/SenselessProxyMethodRule_trigger_A.php
+ * @trigger dev-assets/triggers/SenselessProxyMethodRule_trigger_B.php
  * @implements Rule<ClassMethod>
  */
 class SenselessProxyMethodRule implements Rule

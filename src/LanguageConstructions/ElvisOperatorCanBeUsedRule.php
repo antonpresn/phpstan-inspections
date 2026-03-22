@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - isset($a) ? $a : $b → $a ?? $b
  * - $a !== null ? $a : $b → $a ?? $b
  *
+ * @trigger dev-assets/triggers/ElvisOperatorCanBeUsedRule_trigger.php
  * @implements Rule<Ternary>
  */
 final class ElvisOperatorCanBeUsedRule implements Rule
@@ -48,7 +49,7 @@ final class ElvisOperatorCanBeUsedRule implements Rule
 
         // Case: isset($a) ? $a : $b; -> $a ?? $b;
         if ($node->cond instanceof FuncCall && $node->cond->name instanceof Name && (string) $node->cond->name === 'isset') {
-            if (count($node->cond->args) === 1 && $node->if instanceof Expr && $this->areExprsEquivalent($node->if, $node->cond->args[0]->value)) {
+            if (!$node->cond->isFirstClassCallable() && count($node->cond->getArgs()) === 1 && $node->if instanceof Expr && $this->areExprsEquivalent($node->if, $node->cond->getArgs()[0]->value)) {
                 return [
                     RuleErrorBuilder::message('Null coalescing operator (??) can be used.')
                         ->identifier('languageConstructions.elvisOperatorCanBeUsed')

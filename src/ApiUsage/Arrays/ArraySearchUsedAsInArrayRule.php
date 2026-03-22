@@ -15,6 +15,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * This rule handles binary comparison cases (=== false, !== false, === true).
  * Logical operand cases are handled by ArraySearchLogicalUsageRule.
  * 
+ * @trigger dev-assets/triggers/ArraySearchUsedAsInArrayRule_trigger.php
  * @implements Rule<BinaryOp>
  */
 final class ArraySearchUsedAsInArrayRule implements Rule
@@ -76,6 +77,7 @@ final class ArraySearchUsedAsInArrayRule implements Rule
     {
         return $funcCall->name instanceof Node\Name
             && (string) $funcCall->name === 'array_search'
+            && !$funcCall->isFirstClassCallable()
             && count($funcCall->getArgs()) >= 2;
     }
 

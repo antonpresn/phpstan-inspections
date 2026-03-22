@@ -25,6 +25,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - curl_setopt() function calls
  * - Array assignments to cURL option arrays
  *
+ * @trigger dev-assets/triggers/CurlSslServerSpoofingRule_trigger_A.php
+ * @trigger dev-assets/triggers/CurlSslServerSpoofingRule_trigger_B.php
  * @implements Rule<Node\Expr\FuncCall>
  */
 class CurlSslServerSpoofingRule implements Rule
@@ -44,6 +46,10 @@ class CurlSslServerSpoofingRule implements Rule
         }
 
         $functionName = $node->name->toString();
+
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
 
         // Check curl_setopt() calls
         if ($functionName === 'curl_setopt') {

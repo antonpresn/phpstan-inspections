@@ -30,6 +30,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Such patterns can be safely converted to foreach loops which are more readable and optimized.
  *
+ * @trigger dev-assets/triggers/ForeachInvariantsRule_trigger_A.php
+ * @trigger dev-assets/triggers/ForeachInvariantsRule_trigger_B.php
  * @implements Rule<For_>
  */
 final class ForeachInvariantsRule implements Rule
@@ -50,6 +52,19 @@ final class ForeachInvariantsRule implements Rule
      */
     public function processNode(Node $node, Scope $scope): array
     {
+        // Early return if for-loop condition contains First-Class Callable
+        // This avoids triggering PHPStan's core bug with count(...) in for-loop conditions
+        if (count($node->cond) === 1) {
+            $condition = $node->cond[0];
+            if ($condition instanceof Smaller) {
+                // Check if either side is a FuncCall (could be FCC like count(...))
+                if (($condition->right instanceof FuncCall && $condition->right->isFirstClassCallable()) ||
+                    ($condition->left instanceof FuncCall && $condition->left->isFirstClassCallable())) {
+                    return [];
+                }
+            }
+        }
+
         $errors = [];
 
         // Check if this for-loop can be converted to foreach
@@ -182,8 +197,9 @@ final class ForeachInvariantsRule implements Rule
     {
         if ($call->name instanceof Node\Name &&
             $call->name->toString() === 'count' &&
-            count($call->args) === 1) {
-            $arg = $call->args[0]->value;
+            !$call->isFirstClassCallable() &&
+            count($call->getArgs()) === 1) {
+            $arg = $call->getArgs()[0]->value;
             if ($arg instanceof Variable && is_string($arg->name)) {
                 return $arg->name;
             }

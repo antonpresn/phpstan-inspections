@@ -27,6 +27,7 @@ use PHPStan\Type\StringType;
  * These operations became fatal errors in PHP 7.1 due to changes in
  * string to array conversion behavior.
  *
+ * @trigger dev-assets/triggers/UnsupportedStringOffsetOperationsRule_trigger.php
  * @implements Rule<ArrayDimFetch>
  */
 class UnsupportedStringOffsetOperationsRule implements Rule

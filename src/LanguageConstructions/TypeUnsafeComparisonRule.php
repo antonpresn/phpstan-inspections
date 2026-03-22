@@ -25,6 +25,7 @@ use PHPStan\Type\Type;
  * - Comparisons involving string literals with non-string operands
  * - Comparisons involving objects that don't support direct comparison
  *
+ * @trigger dev-assets/triggers/TypeUnsafeComparisonRule_trigger.php
  * @implements Rule<BinaryOp>
  */
 final class TypeUnsafeComparisonRule implements Rule

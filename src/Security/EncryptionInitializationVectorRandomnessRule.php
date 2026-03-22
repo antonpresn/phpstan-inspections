@@ -18,6 +18,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - openssl_random_pseudo_bytes() for OpenSSL functions
  * - mcrypt_create_iv() for Mcrypt functions
  *
+ * @trigger dev-assets/triggers/EncryptionInitializationVectorRandomnessRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class EncryptionInitializationVectorRandomnessRule implements Rule
@@ -48,6 +49,10 @@ class EncryptionInitializationVectorRandomnessRule implements Rule
         }
 
         if (!$node->name instanceof Node\Name) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

@@ -24,6 +24,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - $x === $y ? $x : $y; → can be simplified to $y
  * - $x !== $y ? $y : $x; → can be simplified to $x
  *
+ * @trigger dev-assets/triggers/SenselessTernaryOperatorRule_trigger.php
  * @implements Rule<Ternary>
  */
 final class SenselessTernaryOperatorRule implements Rule

@@ -30,6 +30,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - $first = $array[0]; $second = $array[1]; → list($first, $second) = $array;
  * - foreach ($items as $item) { list($a, $b) = $item; } → foreach ($items as list($a, $b))
  *
+ * @trigger dev-assets/triggers/MultiAssignmentUsageRule_trigger_A.php
+ * @trigger dev-assets/triggers/MultiAssignmentUsageRule_trigger_B.php
  * @implements Rule<Node>
  */
 class MultiAssignmentUsageRule implements Rule

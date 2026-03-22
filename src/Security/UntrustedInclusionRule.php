@@ -25,6 +25,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Use composer autoloading and namespaces instead of include/require
  * - Define APPLICATION_ROOT constant: require_once APPLICATION_ROOT . '/file.php'
  *
+ * @trigger dev-assets/triggers/UntrustedInclusionRule_trigger.php
  * @implements Rule<Include_>
  */
 class UntrustedInclusionRule implements Rule

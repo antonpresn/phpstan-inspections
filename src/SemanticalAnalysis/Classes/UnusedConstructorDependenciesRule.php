@@ -31,6 +31,9 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Properties with PHPDoc tags containing uppercase letters are excluded
  * from analysis, as they may be used for documentation purposes.
  *
+ * @trigger dev-assets/triggers/UnusedConstructorDependenciesRule_trigger.php
+ * @trigger dev-assets/triggers/UnusedConstructorDependenciesRule_trigger_A.php
+ * @trigger dev-assets/triggers/UnusedConstructorDependenciesRule_trigger_B.php
  * @implements Rule<Class_>
  */
 class UnusedConstructorDependenciesRule implements Rule

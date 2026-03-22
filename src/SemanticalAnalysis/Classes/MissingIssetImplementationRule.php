@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * empty() behavior on array-like objects, ensuring correct property existence checking.
  *
  * @implements \PHPStan\Rules\Rule<\PhpParser\Node\Stmt\Class_>
+ * @trigger dev-assets/triggers/MissingIssetImplementationRule_trigger.php
  */
 final class MissingIssetImplementationRule implements Rule
 {

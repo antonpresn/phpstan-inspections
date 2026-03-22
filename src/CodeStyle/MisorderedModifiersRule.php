@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Only methods that contain at least one of the modifiers (static, abstract, final) are checked,
  * as methods without these modifiers cannot have ordering issues.
  *
+ * @trigger dev-assets/triggers/MisorderedModifiersRule_trigger.php
  * @implements Rule<ClassMethod>
  */
 final class MisorderedModifiersRule implements Rule

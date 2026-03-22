@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule promotes code style consistency by preferring single quotes for simple strings
  * that don't require double quote features like variable interpolation or escape sequences.
  *
+ * @trigger dev-assets/triggers/UnNecessaryDoubleQuotesRule_trigger.php
  * @implements Rule<String_>
  */
 final class UnNecessaryDoubleQuotesRule implements Rule

@@ -18,6 +18,7 @@ use PhpParser\PrettyPrinter\Standard;
 /**
  * Meldet doppelte (struktur-identische) Aufrufe in array-mapping Zuweisungen
  * innerhalb von Schleifen: $arr[$obj->id()] = $obj->id();
+ * @trigger dev-assets/triggers/DuplicatedCallInArrayMappingRule_trigger.php
  */
 final class DuplicatedCallInArrayMappingRule implements Rule
 {

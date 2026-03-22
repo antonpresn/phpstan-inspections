@@ -23,6 +23,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Exceptions are made for PHPUnit assertions and Eloquent model methods.
  *
+ * @trigger dev-assets/triggers/StaticInvocationViaThisRule_trigger.php
  * @implements Rule<MethodCall>
  */
 final class StaticInvocationViaThisRule implements Rule

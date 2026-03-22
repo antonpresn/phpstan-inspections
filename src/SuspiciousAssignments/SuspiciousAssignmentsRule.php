@@ -25,6 +25,7 @@ use PHPStan\Rules\IdentifierRuleError;
  * - Usage between assignments: $var = getValue1(); echo $var; $var = getValue2(); (legitimate)
  * - Simple consecutive overrides without usage (triggers error)
  *
+ * @trigger dev-assets/triggers/SuspiciousAssignmentsRule_trigger.php
  * @implements Rule<Node>
  */
 class SuspiciousAssignmentsRule implements Rule

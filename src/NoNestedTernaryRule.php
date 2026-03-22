@@ -15,6 +15,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * can be very hard to read and understand, leading to maintainability issues.
  * Suggests using if-else statements or extracting to separate functions instead.
  *
+ * @trigger dev-assets/triggers/NoNestedTernaryRule_trigger.php
  * @implements Rule<Node\Expr\Ternary>
  */
 class NoNestedTernaryRule implements Rule

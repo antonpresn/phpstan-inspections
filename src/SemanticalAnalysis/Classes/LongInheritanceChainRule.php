@@ -16,6 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Classes with inheritance chains longer than the configured threshold
  * - Suggests refactoring to composition or other design patterns when inheritance depth becomes excessive
  *
+ * @trigger dev-assets/triggers/LongInheritanceChainRule_trigger.php
  * @implements Rule<Class_>
  */
 class LongInheritanceChainRule implements Rule

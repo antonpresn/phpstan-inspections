@@ -20,6 +20,7 @@ use PHPStan\Rules\Rule;
  * Note: PHPStan's built-in unused variable detection is much more
  * comprehensive and should be used for production code analysis.
  *
+ * @trigger dev-assets/triggers/OnlyWritesOnParameterRule_trigger.php
  * @implements Rule<Node>
  */
 class OnlyWritesOnParameterRule implements Rule

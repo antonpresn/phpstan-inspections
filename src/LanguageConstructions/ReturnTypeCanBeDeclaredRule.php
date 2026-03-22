@@ -35,6 +35,7 @@ use PHPStan\Type\VoidType;
  * - Generator types when yield statements are present
  * - Special handling for abstract methods and magic methods
  *
+ * @trigger dev-assets/triggers/ReturnTypeCanBeDeclaredRule_trigger.php
  * @implements Rule<ClassMethod>
  */
 class ReturnTypeCanBeDeclaredRule implements Rule

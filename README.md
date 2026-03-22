@@ -74,6 +74,41 @@ This project would not be possible without the incredible work done by Vladimir 
 
 Contributions are welcome! Please feel free to submit a pull request or create an issue for any bugs or feature requests.
 
+## Testing
+
+This project includes a test suite that validates all rules against their trigger files in a single PHPStan run (~3 seconds). See **[TESTING.md](TESTING.md)** for full documentation.
+
+```bash
+docker run --rm -v $(pwd):/app -w /app michabbb/frankenphplaravel:8.5 \
+  bash -c 'composer install --quiet 2>/dev/null; php test_rules.php'
+```
+
+## Known Issues
+
+### PHPStan Core Bug with First-Class Callables in `for` Loops
+
+There is a known bug in PHPStan's core (`TypeSpecifier::specifyTypesInCondition()`) that causes an internal error when analyzing `for` loops with First-Class Callable syntax in the condition:
+
+```php
+// This will crash PHPStan (not this rule, but PHPStan itself)
+for ($i = 0; $i < count(...); $i++) {
+    // loop body
+}
+```
+
+**Error:** `Internal error: assert(!$this->isFirstClassCallable())`
+
+This crash occurs during PHPStan's internal type analysis before any custom rules are invoked. The `ForeachInvariantsRule` in this package has defensive guards to skip First-Class Callables, but the crash happens in PHPStan's core when it tries to analyze the loop condition.
+
+**Workarounds:**
+- Use a variable to store the count: `$count = count($array); for ($i = 0; $i < $count; $i++)`
+- Use a normal function call: `for ($i = 0; $i < count($array); $i++)`
+- Use `foreach` instead of `for` loops
+
+**References:**
+- [PHPStan Issue #8078](https://github.com/phpstan/phpstan/issues/8078)
+- [PHPStan Issue #9994](https://github.com/phpstan/phpstan/issues/9994)
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

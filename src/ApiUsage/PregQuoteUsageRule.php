@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * properly escape special regex characters that match the delimiter, leading to
  * potential security issues or incorrect regex behavior.
  *
+ * @trigger dev-assets/triggers/PregQuoteUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class PregQuoteUsageRule implements Rule
@@ -36,6 +37,10 @@ class PregQuoteUsageRule implements Rule
 
         $functionName = strtolower($node->name->toString());
         if ($functionName !== 'preg_quote') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

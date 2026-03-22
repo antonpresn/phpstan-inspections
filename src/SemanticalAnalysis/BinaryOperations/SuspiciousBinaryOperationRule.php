@@ -45,6 +45,7 @@ use PHPStan\Type\UnionType;
  * - Incorrect operators in assignments or arrays
  * - Comparisons with nullable arguments
  *
+ * @trigger dev-assets/triggers/SuspiciousBinaryOperationRule_trigger.php
  * @implements Rule<BinaryOp>
  */
 final class SuspiciousBinaryOperationRule implements Rule
@@ -472,13 +473,34 @@ final class SuspiciousBinaryOperationRule implements Rule
                    $this->areArgumentsEquivalent($left->args, $right->args);
         }
         
+        // Handle binary operations (Plus, Minus, Mul, etc.)
+        if ($left instanceof BinaryOp && $right instanceof BinaryOp) {
+            return $left::class === $right::class &&
+                   $this->areNodesStructurallyEquivalent($left->left, $right->left) &&
+                   $this->areNodesStructurallyEquivalent($left->right, $right->right);
+        }
+
+        // Handle Name nodes (used in function names, class names, etc.)
+        if ($left instanceof Name && $right instanceof Name) {
+            return $left->toString() === $right->toString();
+        }
+
+        // Handle ConstFetch (true, false, null, named constants)
+        if ($left instanceof ConstFetch && $right instanceof ConstFetch) {
+            return $left->name->toString() === $right->name->toString();
+        }
+
         // For other node types, fall back to class comparison and attributes
         if ($left::class !== $right::class) {
             return false;
         }
-        
-        // As a last resort, compare the text representation (like Java fallback)
-        return $left->__toString() === $right->__toString();
+
+        // As a last resort, compare the text representation if the node supports it
+        if (method_exists($left, '__toString') && method_exists($right, '__toString')) {
+            return $left->__toString() === $right->__toString();
+        }
+
+        return false;
     }
     
     /**

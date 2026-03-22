@@ -29,6 +29,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Excludes "else if" constructions from the missing braces check.
  *
+ * @trigger dev-assets/triggers/MissingOrEmptyGroupStatementRule_trigger.php
  * @implements Rule<Node>
  */
 class MissingOrEmptyGroupStatementRule implements Rule

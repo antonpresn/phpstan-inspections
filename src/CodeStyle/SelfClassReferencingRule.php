@@ -28,6 +28,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule only applies within class methods (not traits, not anonymous classes, not abstract methods)
  * and excludes references in class inheritance declarations.
  *
+ * @trigger dev-assets/triggers/SelfClassReferencingRule_trigger_A.php
+ * @trigger dev-assets/triggers/SelfClassReferencingRule_trigger_B.php
  * @implements Rule<ClassMethod>
  */
 final class SelfClassReferencingRule implements Rule

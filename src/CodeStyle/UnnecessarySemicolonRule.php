@@ -30,6 +30,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Based on the Java original UnnecessarySemicolonInspector.java from EA Inspections.
  *
+ * @trigger dev-assets/triggers/UnnecessarySemicolonRule_trigger_A.php
+ * @trigger dev-assets/triggers/UnnecessarySemicolonRule_trigger_B.php
  * @implements Rule<Stmt>
  */
 class UnnecessarySemicolonRule implements Rule

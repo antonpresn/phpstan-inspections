@@ -28,6 +28,7 @@ use PHPStan\Type\TemplateMixedType;
  * - Context-sensitive analysis (ignores guarded scenarios)
  * - False positive prevention (nullsafe operators, isset, empty, coalescing)
  *
+ * @trigger dev-assets/triggers/NullPointerExceptionRule_trigger.php
  * @implements Rule<Expr>
  */
 final class NullPointerExceptionRule implements Rule

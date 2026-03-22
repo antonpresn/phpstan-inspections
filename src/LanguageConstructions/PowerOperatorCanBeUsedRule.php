@@ -19,6 +19,7 @@ use PhpParser\PrettyPrinter\Standard;
  * replacing it with the ** operator, which is more readable and semantically
  * clearer for exponentiation since PHP 5.6.
  *
+ * @trigger dev-assets/triggers/PowerOperatorCanBeUsedRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class PowerOperatorCanBeUsedRule implements Rule
@@ -44,6 +45,10 @@ final class PowerOperatorCanBeUsedRule implements Rule
         // Check if it's a pow() function call
         $functionName = $this->getFunctionName($node, $scope);
         if ($functionName !== 'pow') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

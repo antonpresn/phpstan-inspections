@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Parameters starting with underscore (_) are ignored as they are commonly used
  * for intentionally unused parameters.
  *
+ * @trigger dev-assets/triggers/UnusedClosureParameterRule_trigger.php
  * @implements Rule<Node\Expr\Closure>
  */
 class UnusedClosureParameterRule implements Rule

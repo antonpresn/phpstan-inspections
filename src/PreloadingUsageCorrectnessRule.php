@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * preloading behavior, as include statements in preload scripts can cause issues.
  * See PHP bug #78918 for technical details.
  *
+ * @trigger dev-assets/triggers/PreloadingUsageCorrectnessRule_trigger.php
  * @implements Rule<Expression>
  */
 final class PreloadingUsageCorrectnessRule implements Rule

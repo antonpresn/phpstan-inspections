@@ -18,6 +18,7 @@ use PHPStan\Type\NullType;
  *
  * Suggests removing redundant ?? operators for cleaner code.
  *
+ * @trigger dev-assets/triggers/RedundantNullCoalescingRule_trigger.php
  * @implements Rule<Node\Expr\BinaryOp\Coalesce>
  */
 class RedundantNullCoalescingRule implements Rule

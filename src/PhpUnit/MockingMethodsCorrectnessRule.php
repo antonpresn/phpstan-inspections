@@ -18,6 +18,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Attempting to mock methods that don't exist on the class
  * - Attempting to mock final methods
  *
+ * @trigger dev-assets/triggers/MockingMethodsCorrectnessRule_trigger.php
  * @implements Rule<MethodCall>
  */
 class MockingMethodsCorrectnessRule implements Rule
@@ -37,6 +38,10 @@ class MockingMethodsCorrectnessRule implements Rule
 
     public function processNode(Node $node, Scope $scope): array
     {
+
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
 
         $methodName = $this->getMethodName($node);
         if ($methodName === null) {
@@ -175,6 +180,9 @@ class MockingMethodsCorrectnessRule implements Rule
         $current = $node->var;
 
         while ($current instanceof MethodCall) {
+            if ($current->isFirstClassCallable()) {
+                break;
+            }
             $methodName = $this->getMethodName($current);
             if ($methodName === 'getMockBuilder') {
                 if (count($current->getArgs()) === 1) {

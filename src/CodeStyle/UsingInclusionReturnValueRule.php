@@ -27,6 +27,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Refactor code to use functions/methods instead of relying on include return values
  * - Consider using autoloading and proper OOP patterns
  *
+ * @trigger dev-assets/triggers/UsingInclusionReturnValueRule_trigger.php
  * @implements Rule<Node>
  */
 final class UsingInclusionReturnValueRule implements Rule

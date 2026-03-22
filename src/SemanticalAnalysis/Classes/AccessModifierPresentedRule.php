@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * These cases should be made explicit by adding the 'public' keyword for better code clarity and consistency.
  *
+ * @trigger dev-assets/triggers/AccessModifierPresentedRule_trigger.php
  * @implements Rule<Class_>
  */
 class AccessModifierPresentedRule implements Rule

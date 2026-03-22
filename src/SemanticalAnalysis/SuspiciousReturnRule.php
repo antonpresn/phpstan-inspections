@@ -26,6 +26,9 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Suppressed exceptions from try block
  * - Unexpected program flow
  *
+ * @trigger dev-assets/triggers/SuspiciousReturnRule_trigger.php
+ * @trigger dev-assets/triggers/SuspiciousReturnRule_trigger_A.php
+ * @trigger dev-assets/triggers/SuspiciousReturnRule_trigger_B.php
  * @implements Rule<TryCatch>
  */
 final class SuspiciousReturnRule implements Rule

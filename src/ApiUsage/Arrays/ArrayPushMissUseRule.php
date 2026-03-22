@@ -14,6 +14,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Meldet array_push($arr, $value) bei Einzel-Element –
  * bevorzugt $arr[] = $value für Lesbarkeit/Performance.
  *
+ * @trigger dev-assets/triggers/ArrayPushMissUseRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class ArrayPushMissUseRule implements Rule
@@ -28,6 +29,10 @@ final class ArrayPushMissUseRule implements Rule
     {
         // Nur direkte Funktionsaufrufe namens array_push prüfen
         if (!($node->name instanceof Node\Name) || $node->name->toString() !== 'array_push') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

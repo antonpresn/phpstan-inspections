@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * and efficient alternative that combines both operations in a single function call.
  *
  * @implements \PHPStan\Rules\Rule<FuncCall>
+ * @trigger dev-assets/triggers/ObGetCleanCanBeUsedRule_trigger.php
  */
 final class ObGetCleanCanBeUsedRule implements Rule
 {

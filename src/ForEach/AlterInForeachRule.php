@@ -21,6 +21,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * When using references in foreach loops, the variable remains as a reference after the loop,
  * which can cause unexpected side-effects. Always unset() the reference variable after the loop.
  *
+ * @trigger dev-assets/triggers/AlterInForeachRule_trigger_A.php
+ * @trigger dev-assets/triggers/AlterInForeachRule_trigger_B.php
  * @implements Rule<Foreach_>
  */
 class AlterInForeachRule implements Rule

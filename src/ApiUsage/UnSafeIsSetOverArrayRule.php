@@ -25,6 +25,7 @@ use PHPStan\Type\NullType;
  * - Using 'array_key_exists()' for array key checking
  * - Moving concatenation in array indexes to separate variables for better readability
  *
+ * @trigger dev-assets/triggers/UnSafeIsSetOverArrayRule_trigger.php
  * @implements Rule<Isset_>
  */
 class UnSafeIsSetOverArrayRule implements Rule

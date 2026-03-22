@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * by a PHP bug where the function may not work correctly in certain scenarios.
  * Suggests using simplexml_load_string(file_get_contents($file), ...) as an alternative.
  *
+ * @trigger dev-assets/triggers/SimpleXmlLoadFileUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class SimpleXmlLoadFileUsageRule implements Rule

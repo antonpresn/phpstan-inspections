@@ -22,6 +22,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * 2. Constructor assignments that override default values unnecessarily
  * 3. Duplicate default values between parent and child classes
  *
+ * @trigger dev-assets/triggers/PropertyInitializationFlawsRule_trigger.php
  * @implements Rule<Node>
  */
 final class PropertyInitializationFlawsRule implements Rule

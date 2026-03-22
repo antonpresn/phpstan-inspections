@@ -25,6 +25,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * In such cases, the else clause can be safely removed without changing the semantic,
  * leading to clearer intention and lower complexity numbers.
  *
+ * @trigger dev-assets/triggers/RedundantElseClauseRule_trigger.php
  * @implements Rule<If_>
  */
 class RedundantElseClauseRule implements Rule

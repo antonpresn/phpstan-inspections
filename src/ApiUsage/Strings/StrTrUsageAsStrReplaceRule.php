@@ -23,6 +23,7 @@ use PhpParser\PrettyPrinter\Standard;
  * - strtr($string, '\\', '/') → str_replace('\\', '/', $string)
  * - strtr($text, '"', "'") → str_replace('"', "'", $text)
  *
+ * @trigger dev-assets/triggers/StrTrUsageAsStrReplaceRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class StrTrUsageAsStrReplaceRule implements Rule
@@ -52,6 +53,10 @@ final class StrTrUsageAsStrReplaceRule implements Rule
 
         $functionName = strtolower($node->name->toString());
         if ($functionName !== 'strtr') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

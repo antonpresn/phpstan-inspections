@@ -27,6 +27,7 @@ use PHPStan\Type\Type;
  * Using array access is preferred because it makes error-handling logic more explicit
  * and can help catch invalid index accesses at runtime.
  *
+ * @trigger dev-assets/triggers/SubStrUsedAsArrayAccessRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class SubStrUsedAsArrayAccessRule implements Rule
@@ -44,6 +45,10 @@ final class SubStrUsedAsArrayAccessRule implements Rule
 
         // Check if this is a substr function call
         if (!$this->isSubstrFunction($node)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

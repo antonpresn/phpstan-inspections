@@ -18,6 +18,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * strstr(), strpos(), strrpos() for better performance.
  *
  * @implements \PHPStan\Rules\Rule<FuncCall>
+ * @trigger dev-assets/triggers/CaseInsensitiveStringFunctionsMissUseRule_trigger.php
  */
 final class CaseInsensitiveStringFunctionsMissUseRule implements Rule
 {
@@ -40,6 +41,10 @@ final class CaseInsensitiveStringFunctionsMissUseRule implements Rule
 
         $functionName = $node->name instanceof Node\Name ? (string) $node->name : null;
         if ($functionName === null || !isset(self::MAPPING[$functionName])) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

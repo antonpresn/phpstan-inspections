@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * In such cases, the case-insensitive versions (stripos(), mb_stripos(), strripos(), mb_strripos())
  * should be used instead for better performance and clarity.
  *
+ * @trigger dev-assets/triggers/StringCaseManipulationRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class StringCaseManipulationRule implements Rule
@@ -48,6 +49,10 @@ final class StringCaseManipulationRule implements Rule
 
         $functionName = $this->resolveFunctionName($node, $scope);
         if ($functionName === null || !isset(self::CASE_SENSITIVE_FUNCTIONS[$functionName])) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 
@@ -123,7 +128,7 @@ final class StringCaseManipulationRule implements Rule
         if ($caseManipulationArg === 0) {
             // First argument has case manipulation - unwrap it
             $innerArg = $args[0]->value;
-            if ($innerArg instanceof FuncCall && count($innerArg->getArgs()) === 1) {
+            if ($innerArg instanceof FuncCall && !$innerArg->isFirstClassCallable() && count($innerArg->getArgs()) === 1) {
                 $unwrappedFirst = $this->prettyPrintExpr($innerArg->getArgs()[0]->value);
             } else {
                 $unwrappedFirst = $this->prettyPrintExpr($args[0]->value);
@@ -133,7 +138,7 @@ final class StringCaseManipulationRule implements Rule
             // Second argument has case manipulation - unwrap it
             $first = $this->prettyPrintExpr($args[0]->value);
             $innerArg = $args[1]->value;
-            if ($innerArg instanceof FuncCall && count($innerArg->getArgs()) === 1) {
+            if ($innerArg instanceof FuncCall && !$innerArg->isFirstClassCallable() && count($innerArg->getArgs()) === 1) {
                 $unwrappedSecond = $this->prettyPrintExpr($innerArg->getArgs()[0]->value);
             } else {
                 $unwrappedSecond = $this->prettyPrintExpr($args[1]->value);
@@ -143,13 +148,13 @@ final class StringCaseManipulationRule implements Rule
             $innerFirst = $args[0]->value;
             $innerSecond = $args[1]->value;
 
-            if ($innerFirst instanceof FuncCall && count($innerFirst->getArgs()) === 1) {
+            if ($innerFirst instanceof FuncCall && !$innerFirst->isFirstClassCallable() && count($innerFirst->getArgs()) === 1) {
                 $unwrappedFirst = $this->prettyPrintExpr($innerFirst->getArgs()[0]->value);
             } else {
                 $unwrappedFirst = $this->prettyPrintExpr($args[0]->value);
             }
 
-            if ($innerSecond instanceof FuncCall && count($innerSecond->getArgs()) === 1) {
+            if ($innerSecond instanceof FuncCall && !$innerSecond->isFirstClassCallable() && count($innerSecond->getArgs()) === 1) {
                 $unwrappedSecond = $this->prettyPrintExpr($innerSecond->getArgs()[0]->value);
             } else {
                 $unwrappedSecond = $this->prettyPrintExpr($args[1]->value);
@@ -168,7 +173,7 @@ final class StringCaseManipulationRule implements Rule
         if ($node instanceof Node\Expr\Variable) {
             return '$' . $node->name;
         }
-        if ($node instanceof Node\Expr\FuncCall && $node->name instanceof Node\Name) {
+        if ($node instanceof Node\Expr\FuncCall && $node->name instanceof Node\Name && !$node->isFirstClassCallable()) {
             $args = array_map(fn($arg) => $this->prettyPrintExpr($arg->value), $node->getArgs());
             return $node->name->toString() . '(' . implode(', ', $args) . ')';
         }

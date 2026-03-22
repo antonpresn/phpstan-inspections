@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - When preceded by ob_start() (buffered output)
  * - When certain functions have the required number of arguments
  *
+ * @trigger dev-assets/triggers/ForgottenDebugOutputRule_trigger.php
  * @implements Rule<Node>
  */
 class ForgottenDebugOutputRule implements Rule
@@ -143,6 +144,10 @@ class ForgottenDebugOutputRule implements Rule
      */
     private function processFunctionCall(FuncCall $node, Scope $scope): array
     {
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
+
         $functionName = $this->getFunctionName($node, $scope);
         if ($functionName === null) {
             return [];

@@ -40,6 +40,8 @@ use PHPStan\Type\Constant\ConstantStringType;
  * - String access with incompatible index types
  * - Object access without proper offset implementation
  *
+ * @trigger dev-assets/triggers/OffsetOperationsRule_trigger_A.php
+ * @trigger dev-assets/triggers/OffsetOperationsRule_trigger_B.php
  * @implements Rule<ArrayDimFetch>
  */
 class OffsetOperationsRule implements Rule

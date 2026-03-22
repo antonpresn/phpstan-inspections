@@ -24,6 +24,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * It also suggests using PHP_VERSION_ID for version comparisons instead of version_compare().
  *
+ * @trigger dev-assets/triggers/ConstantCanBeUsedRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class ConstantCanBeUsedRule implements Rule
@@ -60,6 +61,10 @@ class ConstantCanBeUsedRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$node->name instanceof Name) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

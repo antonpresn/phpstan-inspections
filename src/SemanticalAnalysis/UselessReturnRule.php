@@ -27,6 +27,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule helps improve code clarity by removing unnecessary constructs and simplifying
  * return statements with assignments when the assigned variable is not used elsewhere.
  *
+ * @trigger dev-assets/triggers/UselessReturnRule_trigger.php
  * @implements Rule<Node\FunctionLike>
  */
 class UselessReturnRule implements Rule

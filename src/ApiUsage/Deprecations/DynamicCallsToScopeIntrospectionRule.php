@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * It also detects such calls when used as callbacks in functions like array_map().
  *
  * @implements \PHPStan\Rules\Rule<FuncCall>
+ * @trigger dev-assets/triggers/DynamicCallsToScopeIntrospectionRule_trigger.php
  */
 final class DynamicCallsToScopeIntrospectionRule implements Rule
 {
@@ -58,6 +59,10 @@ final class DynamicCallsToScopeIntrospectionRule implements Rule
 
         $functionName = null;
         $targetNode = null;
+
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
 
         // Case 1: Direct dynamic call, e.g., $func()
         if ($node->name instanceof Node\Expr) {

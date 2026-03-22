@@ -8,6 +8,9 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 
 /**
+ * Detects function parameters that unnecessarily pass objects by reference, since objects are always passed by reference.
+ *
+ * @trigger dev-assets/triggers/ReferencingObjectsInspectorRuleFunction_trigger.php
  * @implements Rule<Function_>
  */
 final class ReferencingObjectsInspectorRuleFunction implements Rule

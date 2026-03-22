@@ -16,6 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Suggests removing the unnecessary time() call for cleaner code.
  *
  * @implements \PHPStan\Rules\Rule<\PhpParser\Node\Expr\FuncCall>
+ * @trigger dev-assets/triggers/DateUsageRule_trigger.php
  */
 final class DateUsageRule implements Rule
 {
@@ -36,6 +37,10 @@ final class DateUsageRule implements Rule
         }
 
         if ((string) $functionName !== 'date') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

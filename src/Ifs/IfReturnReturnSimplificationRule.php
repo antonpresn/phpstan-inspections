@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * These patterns can be simplified to direct return of the condition (possibly inverted).
  *
+ * @trigger dev-assets/triggers/IfReturnReturnSimplificationRule_trigger.php
  * @implements Rule<If_>
  */
 class IfReturnReturnSimplificationRule implements Rule

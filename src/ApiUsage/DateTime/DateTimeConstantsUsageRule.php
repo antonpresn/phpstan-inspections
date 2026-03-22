@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * constants, which are not truly compatible with ISO-8601 standard despite their names.
  * It suggests using DateTime::ATOM or DATE_ATOM instead for proper ISO-8601 compliance.
  *
+ * @trigger dev-assets/triggers/DateTimeConstantsUsageRule_trigger.php
  * @implements Rule<Node>
  */
 class DateTimeConstantsUsageRule implements Rule

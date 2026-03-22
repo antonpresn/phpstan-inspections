@@ -18,6 +18,7 @@ use PHPStan\Type\ObjectType;
  * The rule detects:
  * - DateTime::setTime($hour, $minute, $second, $microseconds) - should be avoided in PHP < 7.1
  *
+ * @trigger dev-assets/triggers/DateTimeSetTimeUsageRule_trigger.php
  * @implements Rule<MethodCall>
  */
 class DateTimeSetTimeUsageRule implements Rule
@@ -35,6 +36,10 @@ class DateTimeSetTimeUsageRule implements Rule
 
         // Check if method name is setTime
         if (!$node->name instanceof Node\Identifier || $node->name->toString() !== 'setTime') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

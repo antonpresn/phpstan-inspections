@@ -30,6 +30,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - strncmp($haystack, $needle, strlen($needle)) === 0
  * - strncasecmp($haystack, $needle, strlen($needle)) !== 0
  *
+ * @trigger dev-assets/triggers/FixedTimeStartWithRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class FixedTimeStartWithRule implements Rule
@@ -78,6 +79,10 @@ class FixedTimeStartWithRule implements Rule
 
         $functionName = $functionCall->name->toString();
         if (!isset(self::MAPPING[$functionName])) {
+            return [];
+        }
+
+        if ($functionCall->isFirstClassCallable()) {
             return [];
         }
 

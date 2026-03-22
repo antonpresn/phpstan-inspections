@@ -18,6 +18,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * This rule checks if variables passed to compact() are actually defined in the current scope,
  * helping to prevent runtime errors when undefined variables are encountered.
  *
+ * @trigger dev-assets/triggers/CompactArgumentsRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class CompactArgumentsRule implements Rule
@@ -32,6 +33,7 @@ class CompactArgumentsRule implements Rule
         // Early exits combined into single guard clause
         if (!$node->name instanceof Name ||
             strtolower($node->name->toString()) !== 'compact' ||
+            $node->isFirstClassCallable() ||
             count($node->getArgs()) === 0 ||
             $scope->getFunction() === null) {
             return [];

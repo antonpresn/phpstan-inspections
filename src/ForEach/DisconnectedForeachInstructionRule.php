@@ -35,6 +35,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * The rule helps identify potentially misplaced code or statements that might be better placed outside the loop.
  *
+ * @trigger dev-assets/triggers/DisconnectedForeachInstructionRule_trigger_A.php
+ * @trigger dev-assets/triggers/DisconnectedForeachInstructionRule_trigger_B.php
  * @implements Rule<Foreach_>
  */
 final class DisconnectedForeachInstructionRule implements Rule

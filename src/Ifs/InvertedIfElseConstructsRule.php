@@ -27,6 +27,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Recommended fixes:
  * - if ($condition) { // true case } else { // false case }
  *
+ * @trigger dev-assets/triggers/InvertedIfElseConstructsRule_trigger.php
  * @implements Rule<Else_>
  */
 class InvertedIfElseConstructsRule implements Rule

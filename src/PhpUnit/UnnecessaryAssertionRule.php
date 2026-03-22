@@ -21,6 +21,7 @@ use PHPStan\Type\VoidType;
  * - Type hint assertions that can be skipped when the argument implicitly declares the return type
  * - Mock expectations with ->expects(...->any()) that can be omitted
  *
+ * @trigger dev-assets/triggers/UnnecessaryAssertionRule_trigger.php
  * @implements Rule<MethodCall>
  */
 class UnnecessaryAssertionRule implements Rule
@@ -56,6 +57,10 @@ class UnnecessaryAssertionRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$node instanceof MethodCall) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

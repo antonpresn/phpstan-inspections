@@ -24,6 +24,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Instead of: ['foo' => $foo, 'bar' => $bar]
  * Use: compact('foo', 'bar')
  *
+ * @trigger dev-assets/triggers/CompactCanBeUsedRule_trigger.php
  * @implements Rule<Array_>
  */
 class CompactCanBeUsedRule implements Rule

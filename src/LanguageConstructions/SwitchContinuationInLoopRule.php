@@ -27,6 +27,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - switch statements that are nested within loop constructs (for, foreach, while, do-while)
  * - suggests using 'continue 2;' to properly continue the outer loop
  *
+ * @trigger dev-assets/triggers/SwitchContinuationInLoopRule_trigger_A.php
+ * @trigger dev-assets/triggers/SwitchContinuationInLoopRule_trigger_B.php
  * @implements Rule<Node>
  */
 class SwitchContinuationInLoopRule implements Rule

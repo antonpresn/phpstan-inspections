@@ -21,6 +21,7 @@ use PHPStan\Type\ObjectType;
  * - Constructor parameters must be handled when using getMockBuilder()->getMock()
  * - PhpSpec ObjectBehavior classes should not use final classes in method parameters
  *
+ * @trigger dev-assets/triggers/ClassMockingCorrectnessRule_trigger.php
  * @implements Rule<Node>
  */
 class ClassMockingCorrectnessRule implements Rule
@@ -81,6 +82,10 @@ class ClassMockingCorrectnessRule implements Rule
      */
     private function processMethodCall(MethodCall $node, Scope $scope): array
     {
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
+
         $errors = [];
 
         $methodName = $this->getMethodName($node);

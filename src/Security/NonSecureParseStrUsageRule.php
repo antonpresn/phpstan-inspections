@@ -23,6 +23,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - parse_str($string, $result) - extracts to $result array instead
  * - mb_parse_str($string, $result) - extracts to $result array instead
  *
+ * @trigger dev-assets/triggers/NonSecureParseStrUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class NonSecureParseStrUsageRule implements Rule
@@ -40,6 +41,10 @@ class NonSecureParseStrUsageRule implements Rule
 
         // Check if this is a function call
         if (!$node->name instanceof Node\Name) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

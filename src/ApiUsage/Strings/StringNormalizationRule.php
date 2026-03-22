@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Senseless nesting: When the same case manipulation function is called twice,
  *   or when certain combinations don't make sense
  *
+ * @trigger dev-assets/triggers/StringNormalizationRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class StringNormalizationRule implements Rule
@@ -64,6 +65,10 @@ class StringNormalizationRule implements Rule
             return [];
         }
 
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
+
         $args = $node->getArgs();
         if (count($args) === 0) {
             return [];
@@ -71,6 +76,10 @@ class StringNormalizationRule implements Rule
 
         $firstArg = $args[0]->value;
         if (!$firstArg instanceof FuncCall) {
+            return [];
+        }
+
+        if ($firstArg->isFirstClassCallable()) {
             return [];
         }
 

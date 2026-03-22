@@ -22,6 +22,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * For arrays like ['Class', 'method'], the method should be static if the class reference
  * is a string type or class constant.
  *
+ * @trigger dev-assets/triggers/CallableMethodValidityRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class CallableMethodValidityRule implements Rule
@@ -42,6 +43,10 @@ final class CallableMethodValidityRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$this->isIsCallableCall($node)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

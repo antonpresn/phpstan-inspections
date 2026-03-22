@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Usage of $_SERVER['SERVER_NAME'] or $_SERVER['HTTP_HOST'] in concatenation expressions forming email addresses
  * - Assignment of these server variables to variables or properties whose names match domain/email/host patterns
  *
+ * @trigger dev-assets/triggers/HostnameSubstitutionRule_trigger.php
  * @implements Rule<Node>
  */
 class HostnameSubstitutionRule implements Rule

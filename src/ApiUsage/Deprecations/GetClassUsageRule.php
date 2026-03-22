@@ -17,6 +17,7 @@ use PHPStan\Type\TypeCombinator;
  * This rule identifies calls to get_class() where the argument could be null,
  * either because the type includes null or because it's a nullable parameter.
  *
+ * @trigger dev-assets/triggers/GetClassUsageRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class GetClassUsageRule implements Rule
@@ -34,6 +35,10 @@ class GetClassUsageRule implements Rule
 
         // Check if this is a get_class function call
         if (!$node->name instanceof Node\Name || $node->name->toString() !== 'get_class') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

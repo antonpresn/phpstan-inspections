@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * 
  * Based on EA Extended SlowArrayOperationsInLoopInspector.java
  * 
+ * @trigger dev-assets/triggers/SlowArrayOperationsInLoopRule_trigger.php
  * @implements Rule<Node>
  */
 final class SlowArrayOperationsInLoopRule implements Rule
@@ -86,6 +87,10 @@ final class SlowArrayOperationsInLoopRule implements Rule
                 $funcCall = $assignment->expr;
                 
                 if (!$funcCall instanceof FuncCall || !$funcCall->name instanceof Node\Name) {
+                    continue;
+                }
+
+                if ($funcCall->isFirstClassCallable()) {
                     continue;
                 }
 

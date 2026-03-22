@@ -27,6 +27,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Ignores abstract methods (no implementation to analyze)
  * - Ignores interface methods (no implementation to analyze)
  *
+ * @trigger dev-assets/triggers/UnusedFunctionParameterRule_trigger.php
  * @implements Rule<Node\FunctionLike>
  */
 class UnusedFunctionParameterRule implements Rule
@@ -156,6 +157,9 @@ class UnusedFunctionParameterRule implements Rule
              */
             private function processCompactCall(Node\Expr\FuncCall $funcCall): void
             {
+                if ($funcCall->isFirstClassCallable()) {
+                    return;
+                }
                 foreach ($funcCall->getArgs() as $arg) {
                     $this->extractVariableNamesFromCompactArg($arg->value);
                 }

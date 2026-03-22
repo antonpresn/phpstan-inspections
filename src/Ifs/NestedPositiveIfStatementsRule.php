@@ -27,6 +27,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Conditions that don't contain OR operators (to avoid complex boolean logic)
  * - Equivalent else branches when present
  *
+ * @trigger dev-assets/triggers/NestedPositiveIfStatementsRule_trigger.php
  * @implements Rule<If_>
  */
 class NestedPositiveIfStatementsRule implements Rule

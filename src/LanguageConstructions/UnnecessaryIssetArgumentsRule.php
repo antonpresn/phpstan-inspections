@@ -22,6 +22,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - isset() calls with redundant arguments that are covered by array access expressions
  * - Arguments that can be safely removed without changing the isset() behavior
  *
+ * @trigger dev-assets/triggers/UnnecessaryIssetArgumentsRule_trigger.php
  * @implements Rule<Isset_>
  */
 class UnnecessaryIssetArgumentsRule implements Rule

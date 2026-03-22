@@ -26,6 +26,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * @implements \PHPStan\Rules\Rule<ClassMethod>
  * @implements \PHPStan\Rules\Rule<Function_>
+ * @trigger dev-assets/triggers/MultipleReturnStatementsRule_trigger.php
  */
 final class MultipleReturnStatementsRule implements Rule
 {

@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * and suggests using array_unique() instead, which is more readable and was optimized in PHP 7.2+.
  * It identifies patterns like array_keys(array_count_values($array)) and count(array_count_values($array)).
  *
+ * @trigger dev-assets/triggers/ArrayUniqueCanBeUsedRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class ArrayUniqueCanBeUsedRule implements Rule
@@ -32,6 +33,10 @@ final class ArrayUniqueCanBeUsedRule implements Rule
             return [];
         }
 
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
+
         $errors = [];
 
         // Check for array_keys(array_count_values($array))
@@ -39,7 +44,7 @@ final class ArrayUniqueCanBeUsedRule implements Rule
             if (count($node->getArgs()) === 1) {
                 $firstArg = $node->getArgs()[0]->value;
                 if ($firstArg instanceof FuncCall && $firstArg->name instanceof Name && $firstArg->name->toString() === 'array_count_values') {
-                    if (count($firstArg->getArgs()) === 1) {
+                    if (!$firstArg->isFirstClassCallable() && count($firstArg->getArgs()) === 1) {
                         $arrayVar = $firstArg->getArgs()[0]->value;
                         $varName = $this->extractVariableName($arrayVar);
                         if ($varName !== null) {
@@ -61,7 +66,7 @@ final class ArrayUniqueCanBeUsedRule implements Rule
             if (count($node->getArgs()) === 1) {
                 $firstArg = $node->getArgs()[0]->value;
                 if ($firstArg instanceof FuncCall && $firstArg->name instanceof Name && $firstArg->name->toString() === 'array_count_values') {
-                    if (count($firstArg->getArgs()) === 1) {
+                    if (!$firstArg->isFirstClassCallable() && count($firstArg->getArgs()) === 1) {
                         $arrayVar = $firstArg->getArgs()[0]->value;
                         $varName = $this->extractVariableName($arrayVar);
                         if ($varName !== null) {

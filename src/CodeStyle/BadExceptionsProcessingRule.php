@@ -18,6 +18,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Try blocks with more than 3 statements that should be extracted into separate methods
  * - Catch blocks where the exception variable is not used, indicating poor error handling
  *
+ * @trigger dev-assets/triggers/BadExceptionsProcessingRule_trigger.php
  * @implements Rule<Node>
  */
 class BadExceptionsProcessingRule implements Rule

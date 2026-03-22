@@ -16,6 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Detects gettype() usage that can be replaced with more specific is_*() functions.
  * Based on GetTypeMissUseInspector.java from PhpStorm EA Extended.
  *
+ * @trigger dev-assets/triggers/GetTypeMissUseRule_trigger.php
  * @implements Rule<BinaryOp>
  */
 final class GetTypeMissUseRule implements Rule
@@ -89,6 +90,7 @@ final class GetTypeMissUseRule implements Rule
     {
         return $funcCall->name instanceof Node\Name
             && $funcCall->name->toString() === 'gettype'
+            && !$funcCall->isFirstClassCallable()
             && count($funcCall->getArgs()) === 1;
     }
 

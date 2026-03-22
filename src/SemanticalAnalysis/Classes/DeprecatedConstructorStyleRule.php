@@ -18,6 +18,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * instead of the modern __construct() method. PHP 4-style constructors are deprecated and should be
  * replaced with __construct() for better code maintainability and compatibility.
  *
+ * @trigger dev-assets/triggers/DeprecatedConstructorStyleRule_trigger.php
  * @implements Rule<Node\Stmt>
  */
 final class DeprecatedConstructorStyleRule implements Rule

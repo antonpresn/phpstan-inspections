@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Scope: validates signatures and basic constraints of known magic methods;
  * additionally reports non-magic methods starting with '__'.
+ * @trigger dev-assets/triggers/MagicMethodsValidityRule_trigger.php
  */
 final class MagicMethodsValidityRule implements Rule
 {

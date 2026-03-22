@@ -23,6 +23,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - substr($str, -strlen($suffix)) === $suffix → str_ends_with($str, $suffix)
  * - mb_substr($str, -mb_strlen($suffix)) !== $suffix → !str_ends_with($str, $suffix)
  *
+ * @trigger dev-assets/triggers/StrEndsWithCanBeUsedRule_trigger.php
  * @implements Rule<BinaryOp>
  */
 class StrEndsWithCanBeUsedRule implements Rule
@@ -42,6 +43,10 @@ class StrEndsWithCanBeUsedRule implements Rule
         // Find substr/mb_substr call in the binary operation
         $substrCall = $this->findSubstrCall($node);
         if ($substrCall === null) {
+            return [];
+        }
+
+        if ($substrCall->isFirstClassCallable()) {
             return [];
         }
 
@@ -101,6 +106,7 @@ class StrEndsWithCanBeUsedRule implements Rule
         if ($node->name instanceof Name) {
             $functionName = $node->name->toString();
             return ($functionName === 'substr' || $functionName === 'mb_substr')
+                && !$node->isFirstClassCallable()
                 && count($node->getArgs()) === 2;
         }
 
@@ -123,6 +129,7 @@ class StrEndsWithCanBeUsedRule implements Rule
             if ($operand instanceof FuncCall && $operand->name instanceof Name) {
                 $functionName = $operand->name->toString();
                 if (($functionName === 'strlen' || $functionName === 'mb_strlen')
+                    && !$operand->isFirstClassCallable()
                     && count($operand->getArgs()) === 1) {
                     return $operand->getArgs()[0]->value;
                 }

@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * When unset() is applied to a parameter, it only destroys the local copy/reference
  * within the function scope, which is often unnecessary and can be removed.
  *
+ * @trigger dev-assets/triggers/UselessUnsetRule_trigger.php
  * @implements Rule<Unset_>
  */
 class UselessUnsetRule implements Rule

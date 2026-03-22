@@ -25,6 +25,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - $variable = $number > 0 ? false : true; → $variable = !($number > 0);
  * - $variable = $number & $flag ? true : false; → $variable = (bool)($number & $flag);
  *
+ * @trigger dev-assets/triggers/TernaryOperatorSimplifyRule_trigger.php
  * @implements Rule<Ternary>
  */
 final class TernaryOperatorSimplifyRule implements Rule

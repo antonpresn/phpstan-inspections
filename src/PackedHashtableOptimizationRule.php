@@ -17,6 +17,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Detects opportunities for packed hashtable optimizations based on array key order and types.
  * Mirrors Php Inspections (EA Extended) PackedHashtableOptimizationInspector.
  *
+ * @trigger dev-assets/triggers/PackedHashtableOptimizationRule_trigger.php
  * @implements Rule<Array_>
  */
 final class PackedHashtableOptimizationRule implements Rule

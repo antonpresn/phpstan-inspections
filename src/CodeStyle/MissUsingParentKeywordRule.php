@@ -23,6 +23,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * can be safely replaced with '$this->method()' for instance methods or 'self::method()' for
  * static methods.
  *
+ * @trigger dev-assets/triggers/MissUsingParentKeywordRule_trigger.php
+ * @trigger dev-assets/triggers/MissUsingParentKeywordRule_trigger_A.php
  * @implements Rule<StaticCall>
  */
 class MissUsingParentKeywordRule implements Rule

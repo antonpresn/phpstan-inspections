@@ -23,6 +23,8 @@ use PHPStan\Rules\RuleErrorBuilder;
  * and suggests using the more efficient and cleaner argument unpacking syntax (...$args).
  * The unpacking syntax is 3x+ faster and less magical than call_user_func_array().
  *
+ * @trigger dev-assets/triggers/ArgumentUnpackingCanBeUsedRule_trigger_A.php
+ * @trigger dev-assets/triggers/ArgumentUnpackingCanBeUsedRule_trigger_B.php
  * @implements Rule<FuncCall>
  */
 class ArgumentUnpackingCanBeUsedRule implements Rule
@@ -40,6 +42,10 @@ class ArgumentUnpackingCanBeUsedRule implements Rule
 
         // Check if this is a call_user_func_array call
         if (!$node->name instanceof Name || $node->name->toString() !== 'call_user_func_array') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

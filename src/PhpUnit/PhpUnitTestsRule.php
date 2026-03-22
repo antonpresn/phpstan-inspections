@@ -22,6 +22,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule helps maintain clean and correct PHPUnit test suites by catching
  * common mistakes and suggesting improvements for better test code quality.
  *
+ * @trigger dev-assets/triggers/PhpUnitTestsRule_trigger.php
  * @implements Rule<ClassMethod>
  */
 final class PhpUnitTestsRule implements Rule

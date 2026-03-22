@@ -19,6 +19,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * In such cases, dirname() should be used instead as it handles streams correctly.
  *
+ * @trigger dev-assets/triggers/RealpathInStreamContextRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class RealpathInStreamContextRule implements Rule
@@ -36,6 +37,10 @@ final class RealpathInStreamContextRule implements Rule
 
         // Check if this is a realpath call
         if (!$node->name instanceof Node\Name || $node->name->toString() !== 'realpath') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

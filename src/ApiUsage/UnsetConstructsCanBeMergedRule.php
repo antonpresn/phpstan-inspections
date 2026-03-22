@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * into a single unset() call with multiple arguments. This improves code readability
  * and can be slightly more efficient.
  *
+ * @trigger dev-assets/triggers/UnsetConstructsCanBeMergedRule_trigger.php
  * @implements Rule<Node\FunctionLike>
  */
 class UnsetConstructsCanBeMergedRule implements Rule

@@ -16,6 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Ensures the glue argument is the first one, as per official documentation.
  * Based on ImplodeArgumentsOrderInspector.java from PhpStorm EA Extended.
  *
+ * @trigger dev-assets/triggers/ImplodeArgumentsOrderRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class ImplodeArgumentsOrderRule implements Rule
@@ -31,6 +32,10 @@ final class ImplodeArgumentsOrderRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$this->isImplodeCall($node)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

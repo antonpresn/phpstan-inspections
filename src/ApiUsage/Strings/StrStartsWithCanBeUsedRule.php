@@ -26,6 +26,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - strpos($haystack, $needle) !== 0 → !str_starts_with($haystack, $needle)
  * - mb_strpos($haystack, $needle) === 0 → str_starts_with($haystack, $needle)
  *
+ * @trigger dev-assets/triggers/StrStartsWithCanBeUsedRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class StrStartsWithCanBeUsedRule implements Rule
@@ -56,6 +57,10 @@ final class StrStartsWithCanBeUsedRule implements Rule
 
         $functionName = $this->getFunctionName($funcCall);
         if ($functionName === null || !in_array($functionName, ['strpos', 'mb_strpos'], true)) {
+            return [];
+        }
+
+        if ($funcCall->isFirstClassCallable()) {
             return [];
         }
 

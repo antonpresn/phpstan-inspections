@@ -22,6 +22,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * The rule considers function parameters, use variables, and special PHP variables
  * as defined. It also handles dynamic variable creation in loops.
  *
+ * @trigger dev-assets/triggers/IssetArgumentExistenceRule_trigger.php
  * @implements Rule<Node>
  */
 class IssetArgumentExistenceRule implements Rule

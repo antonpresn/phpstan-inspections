@@ -15,6 +15,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * and harder to read. It suggests using separate assignment statements for better
  * clarity and to avoid potential typos that could change the intended logic.
  *
+ * @trigger dev-assets/triggers/NestedAssignmentsUsageRule_trigger.php
  * @implements Rule<Assign>
  */
 final class NestedAssignmentsUsageRule implements Rule

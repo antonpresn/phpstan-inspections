@@ -23,6 +23,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Plain string operations that can be replaced with faster alternatives
  * - Missing necessary modifiers for certain patterns
  *
+ * @trigger dev-assets/triggers/NotOptimalRegularExpressionsRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class NotOptimalRegularExpressionsRule implements Rule
@@ -53,6 +54,10 @@ class NotOptimalRegularExpressionsRule implements Rule
 
         $functionName = strtolower($node->name->toString());
         if (!in_array($functionName, self::PREG_FUNCTIONS, true)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

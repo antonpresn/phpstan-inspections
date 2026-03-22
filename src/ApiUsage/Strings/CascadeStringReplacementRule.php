@@ -22,6 +22,7 @@ use PHPStan\Rules\RuleError;
  * - Nested replacements: str_replace calls with another str_replace as the subject
  * - Search simplification: Arrays with identical search values that can be simplified
  *
+ * @trigger dev-assets/triggers/CascadeStringReplacementRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class CascadeStringReplacementRule implements Rule
@@ -35,6 +36,10 @@ final class CascadeStringReplacementRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!($node->name instanceof Node\Name) || $node->name->toString() !== 'str_replace') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 
@@ -82,6 +87,10 @@ final class CascadeStringReplacementRule implements Rule
         }
 
         if (!($subject->name instanceof Node\Name) || $subject->name->toString() !== 'str_replace') {
+            return null;
+        }
+
+        if ($subject->isFirstClassCallable()) {
             return null;
         }
 

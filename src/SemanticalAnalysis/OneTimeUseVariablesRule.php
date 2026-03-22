@@ -15,6 +15,7 @@ use PHPStan\Rules\RuleErrorBuilder;
 
 /**
  * Rule to detect redundant one-time-use variables
+ * @trigger dev-assets/triggers/OneTimeUseVariablesRule_trigger.php
  * @implements Rule<Node>
  */
 class OneTimeUseVariablesRule implements Rule

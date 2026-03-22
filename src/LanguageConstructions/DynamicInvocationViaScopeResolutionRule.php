@@ -27,6 +27,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Use $this->method() for instance methods within the same class
  * - Use $object->method() for instance methods on object instances
  *
+ * @trigger dev-assets/triggers/DynamicInvocationViaScopeResolutionRule_trigger.php
  * @implements Rule<StaticCall>
  */
 class DynamicInvocationViaScopeResolutionRule implements Rule

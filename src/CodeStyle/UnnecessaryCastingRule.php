@@ -33,6 +33,7 @@ use PHPStan\Type\UnionType;
  * - String casting in concatenation context (automatic conversion)
  * - String casting in self-assignment concatenation (.=)
  *
+ * @trigger dev-assets/triggers/UnnecessaryCastingRule_trigger.php
  * @implements Rule<Node>
  */
 final class UnnecessaryCastingRule implements Rule

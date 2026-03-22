@@ -26,6 +26,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * Only analyzes methods with 20 expressions or fewer for performance.
  *
+ * @trigger dev-assets/triggers/SenselessMethodDuplicationRule_trigger.php
  * @implements Rule<ClassMethod>
  */
 class SenselessMethodDuplicationRule implements Rule

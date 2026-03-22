@@ -26,6 +26,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Use CRYPT_BLOWFISH instead of MD5/DES for password hashing
  * - Consider migrating from mcrypt to openssl extension
  *
+ * @trigger dev-assets/triggers/CryptographicallySecureAlgorithmsRule_trigger.php
  * @implements Rule<ConstFetch>
  */
 class CryptographicallySecureAlgorithmsRule implements Rule

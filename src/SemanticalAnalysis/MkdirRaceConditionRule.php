@@ -27,6 +27,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *     throw new \RuntimeException(sprintf('Directory "%s" was not created', $directory));
  * }
  *
+ * @trigger dev-assets/triggers/MkdirRaceConditionRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class MkdirRaceConditionRule implements Rule
@@ -43,6 +44,10 @@ class MkdirRaceConditionRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$node instanceof FuncCall) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

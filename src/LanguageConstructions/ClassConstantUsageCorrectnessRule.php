@@ -21,6 +21,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * - Ensures PSR-11 strict class loading compatibility
  * - Skips self, static, and parent references
  *
+ * @trigger dev-assets/triggers/ClassConstantUsageCorrectnessRule_trigger.php
  * @implements Rule<ClassConstFetch>
  */
 final class ClassConstantUsageCorrectnessRule implements Rule

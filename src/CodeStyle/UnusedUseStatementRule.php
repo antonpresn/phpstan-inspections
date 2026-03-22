@@ -14,6 +14,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  * This rule identifies use statements that import classes but are never 
  * actually used in the file by performing a simple string search.
  * 
+ * @trigger dev-assets/triggers/UnusedUseStatementRule_trigger.php
  * @implements Rule<Use_>
  */
 final class UnusedUseStatementRule implements Rule

@@ -20,6 +20,7 @@ use PHPStan\Rules\RuleErrorBuilder;
  *
  * The rule assumes PHP 7.0+ and suggests random_int() where appropriate for cryptographic security.
  *
+ * @trigger dev-assets/triggers/RandomApiMigrationRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class RandomApiMigrationRule implements Rule
@@ -53,6 +54,10 @@ final class RandomApiMigrationRule implements Rule
         }
 
         if (!array_key_exists($functionName, self::MAPPINGS)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

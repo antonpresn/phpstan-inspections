@@ -30,6 +30,7 @@ use PHPStan\Type\TypeUtils;
  *
  * Suggests more efficient or clearer alternatives for better performance and readability.
  *
+ * @trigger dev-assets/triggers/InArrayMissUseRule_trigger.php
  * @implements Rule<FuncCall>
  */
 final class InArrayMissUseRule implements Rule
@@ -42,6 +43,10 @@ final class InArrayMissUseRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         if (!$node->name instanceof Name || (string) $node->name !== 'in_array') {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 
@@ -62,6 +67,9 @@ final class InArrayMissUseRule implements Rule
 
         // Pattern 1: in_array($needle, array_keys($haystack))
         if ($haystack instanceof FuncCall && $haystack->name instanceof Name && (string) $haystack->name === 'array_keys') {
+            if ($haystack->isFirstClassCallable()) {
+                return [];
+            }
             $arrayKeysArgs = $haystack->getArgs();
             if (count($arrayKeysArgs) === 1) {
                 $originalArray = $arrayKeysArgs[0]->value;

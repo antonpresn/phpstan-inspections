@@ -24,6 +24,7 @@ use PHPStan\Type\UnionType;
  * Detects cases where the third parameter (strict) is missing from array_search()
  * and in_array() function calls, which can lead to type-unsafe comparisons.
  * 
+ * @trigger dev-assets/triggers/TypeUnsafeArraySearchRule_trigger.php
  * @implements Rule<FuncCall>
  */
 class TypeUnsafeArraySearchRule implements Rule
@@ -43,6 +44,10 @@ class TypeUnsafeArraySearchRule implements Rule
 
         $functionName = $node->name->toString();
         if (!in_array($functionName, self::TARGET_FUNCTIONS, true)) {
+            return [];
+        }
+
+        if ($node->isFirstClassCallable()) {
             return [];
         }
 

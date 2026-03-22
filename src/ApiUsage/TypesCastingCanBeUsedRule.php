@@ -29,6 +29,7 @@ use PHPStan\Type\IntegerType;
  * and suggests using modern PHP 5+ type casting operators like (int), (float), (string), (bool).
  * Type casting operators are faster and more readable than function calls.
  *
+ * @trigger dev-assets/triggers/TypesCastingCanBeUsedRule_trigger.php
  * @implements Rule<Node>
  */
 final class TypesCastingCanBeUsedRule implements Rule
@@ -76,6 +77,10 @@ final class TypesCastingCanBeUsedRule implements Rule
 
     private function processFuncCall(FuncCall $node, Scope $scope): array
     {
+        if ($node->isFirstClassCallable()) {
+            return [];
+        }
+
         $errors = [];
         $functionName = $node->name instanceof Node\Name ? $node->name->toString() : null;
 
