@@ -33,7 +33,6 @@ This file maps each PHPStan rule in this directory to its corresponding Java ins
 | `ClassOverridesFieldOfSuperClassRule.php` | `ClassOverridesFieldOfSuperClassInspector.java` | Detects when a class overrides a field from its superclass |
 | `ClassReImplementsParentInterfaceRule.php` | `ClassReImplementsParentInterfaceInspector.java` | Detects when a class reimplements a parent interface |
 | `CompactArgumentsRule.php` | `CompactArgumentsInspector.java` | Validates compact() function arguments |
-| `CompactCanBeUsedRule.php` | `CompactCanBeUsedInspector.java` | Suggests using compact() where applicable |
 | `ComparisonOperandsOrderRule.php` | `ComparisonOperandsOrderInspector.java` | Detects incorrect operand order in comparisons |
 | `ConstantCanBeUsedRule.php` | `ConstantCanBeUsedInspector.java` | Suggests using constants where applicable |
 | `CryptographicallySecureRandomnessRule.php` | `CryptographicallySecureRandomnessInspector.java` | Ensures cryptographically secure randomness is used |
@@ -192,8 +191,8 @@ This file maps each PHPStan rule in this directory to its corresponding Java ins
 
 ## Statistics
 
-- **Total PHPStan Rules**: 183
-- **Mapped to Java Inspectors**: 178
+- **Total PHPStan Rules**: 182
+- **Mapped to Java Inspectors**: 177
 - **No corresponding Java Inspector**: 5 (ArraySearchLogicalUsageRule.php, DateTimeSetFunctionUsageRule.php, DuplicatedCallInArrayMappingRule.php, TestRule.php, UnusedClosureParameterRule.php)
 
 ## Source Paths

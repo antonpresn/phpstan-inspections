@@ -113,10 +113,6 @@ services:
         tags:
             - phpstan.rules.rule
     -
-        class: macropage\PHPStan\Inspections\LanguageConstructions\CompactCanBeUsedRule
-        tags:
-            - phpstan.rules.rule
-    -
         class: macropage\PHPStan\Inspections\CodeStyle\ComparisonOperandsOrderRule
         tags:
             - phpstan.rules.rule
